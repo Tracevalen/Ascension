@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Ascension</title>
+<meta name="description" content="Ascension, application de discipline et d’habitudes.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="fonts.css">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple.png">
+<meta name="theme-color" content="#06242c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ascension">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<style>
+:root{--bg:#07303a;--card:#0d4350;--card2:#13566a;--ink:#f3fbf8;--soft:#b4d6d8;--sun:#ffd447;--coral:#ff7657;--dark:#06242c}
+*{box-sizing:border-box;min-width:0}
+html{color-scheme:dark;background:var(--bg)}
+body{margin:0;color-scheme:dark;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip;padding-bottom:96px}
+h1,h2,h3,.big{font-family:Unbounded,Figtree,sans-serif;font-weight:800;line-height:1.1;margin:0}
+h2{font-size:22px}h3{font-size:16px}p{margin:0}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:14px;min-height:44px;padding:10px 18px;font-weight:700;background:var(--card2)}
+button.go{background:var(--sun);color:var(--dark)}
+button.no{background:none;color:var(--soft)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.wrap{max-width:1080px;margin:auto;padding:24px 16px}
+.soft{color:var(--soft)}.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.push{margin-left:auto}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{position:relative;background:#0a3f4d;overflow:hidden}
+header svg{display:block;width:100%;height:max(330px,33vw)}
+#hud{position:absolute;top:18px;left:max(16px,calc(50% - 524px));right:16px;text-shadow:0 1px 8px #07303a}
+#hud h1{font-size:16px}
+#hud .big{font-size:clamp(34px,6vw,52px);margin-top:4px}
+.bar{height:10px;border-radius:9px;background:#06242c;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:9px;background:var(--sun);transition:width .6s}
+#hud .bar{width:min(240px,60vw);margin-top:8px}
+@media(max-width:700px){header{padding-top:84px}header svg{height:290px}}
+#hero-me{transition:transform .8s cubic-bezier(.3,1.4,.5,1)}
+#done-path{transition:stroke-dashoffset .8s}
+</style>
+<header>
+<svg viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Montagne au crépuscule, avec ton grimpeur en route vers le prochain camp">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop id="sk0" offset="0" stop-color="#0a3f4d"/><stop id="sk1" offset=".45" stop-color="#1c7180"/><stop id="sk2" offset=".8" stop-color="#ff8a5f"/><stop id="sk3" offset="1" stop-color="#ffc45e"/></linearGradient>
+<radialGradient id="lg"><stop offset="0" stop-color="#ff2a1a" stop-opacity=".9"/><stop offset="1" stop-color="#ff2a1a" stop-opacity="0"/></radialGradient><clipPath id="pk"><path d="M330 420 L500 268 L560 238 L620 160 L690 78 L745 150 L800 190 L870 290 L1010 420Z"/></clipPath></defs>
+<rect width="1200" height="420" fill="url(#sky)"/>
+<g fill="#fff"><circle cx="520" cy="60" r="2"/><circle cx="790" cy="50" r="2.4"/><circle cx="860" cy="110" r="1.6"/><circle cx="960" cy="60" r="2"/><circle cx="1080" cy="96" r="2.4"/><circle cx="1140" cy="40" r="1.6"/><circle cx="600" cy="100" r="1.5"/></g>
+<circle id="sun" cx="930" cy="200" r="46" fill="#ffd447"/>
+<g id="loom"><path d="M480 420C470 250 520 110 585 76 575 40 560 20 548 0 590 22 612 40 622 62 660 46 724 46 760 62 770 40 792 22 834 0 822 20 807 40 797 76 862 110 912 250 902 420Z" fill="#12060f"/><circle class="glow" cx="640" cy="112" r="46" fill="url(#lg)"/><circle class="glow" cx="742" cy="112" r="46" fill="url(#lg)"/><path d="M612 100Q640 104 664 126 630 130 612 100ZM770 100Q742 104 718 126 752 130 770 100Z" fill="#ff3b22"/></g>
+<path d="M0 300 L120 232 L210 272 L330 205 L450 285 L560 240 L720 300 L880 236 L1000 285 L1100 228 L1200 276V420H0Z" fill="#c25f5c"/>
+<path d="M0 350 L150 282 L260 330 L380 270 L520 350 L900 340 L1040 278 L1200 336V420H0Z" fill="#7d4660"/>
+<path d="M330 420 L500 268 L560 238 L620 160 L690 78 L745 150 L800 190 L870 290 L1010 420Z" fill="#1d6472"/>
+<g clip-path="url(#pk)"><path d="M690 78 L672 170 L712 240 L668 330 L700 420 H330 V60Z" fill="#11485a"/><path d="M600 190 L640 176 L662 204 L690 172 L716 206 L742 178 L790 200 L690 60Z" fill="#fdf3e4"/><path d="M600 190 L640 176 L662 204 L678 186 L690 60Z" fill="#bcd9de"/></g>
+<path id="path" d="M400 392 L520 356 L470 316 L600 292 L556 252 L664 226 L628 184 L690 82" fill="none" stroke="#fdf3e4" stroke-opacity=".5" stroke-width="4" stroke-dasharray="3 10" stroke-linecap="round"/>
+<path id="done-path" d="M400 392 L520 356 L470 316 L600 292 L556 252 L664 226 L628 184 L690 82" fill="none" stroke="#ffd447" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="0 9999"/>
+<path d="M690 82V46" stroke="#fdf3e4" stroke-width="4"/><path d="M692 46 L724 56 L692 67Z" fill="#ff7657"/>
+<path d="M0 392 Q200 360 420 394 T800 396 T1200 384 V420H0Z" fill="#07303a"/>
+<g fill="#07303a"><path d="M90 390l22-62 22 62ZM128 392l16-46 16 46ZM905 396l20-58 20 58ZM945 398l15-42 15 42ZM1090 394l24-70 24 70ZM352 398l12-34 12 34Z"/></g>
+<g id="hero-sh" opacity=".85"><path d="M-5 -14 L-9 0 M4 -14 L8 0" stroke="#2b1030" stroke-width="5" stroke-linecap="round"/><path d="M-9 -12V-28a9 9 0 0 1 18 0v16Z" fill="#2b1030"/><circle cy="-42" r="8.5" fill="#2b1030"/><path d="M-4 -43h2.5M2 -43h2.5" stroke="#ff7657" stroke-width="3"/></g>
+<g id="hero-me" transform="translate(400 392)"><path id="cape" style="display:none" d="M-4 -35 L-28 -6 L-18 -8 L-12 -2 L4 -14Z" fill="#e5483a"/><g id="p1" style="display:none"><path d="M-60 -8q-12-2-10-14q8 2 12 8Z" fill="#fdf3e4"/><path d="M-60 0v-8q0-8 10-8h10l2-8 4 4 5-3 1 8 5 4-9 4v7h-4v-6h-12v6Z" fill="#ff8a3c"/></g><g id="p2" style="display:none"><path d="M-62 -34q10-14 22-8l12 1-9 5q-4 12-18 10l-12 6Z" fill="#2a2140" stroke="#b4d6d8" stroke-width="1.500"/><path d="M-31 -42l10 2-9 3Z" fill="#ffd447"/><circle cx="-36" cy="-41" r="1.800" fill="#fff"/></g><path d="M-5 -14 L-9 0 M4 -14 L8 0" stroke="#06242c" stroke-width="5" stroke-linecap="round"/><rect x="-16" y="-34" width="11" height="19" rx="4" fill="#ffd447"/><rect x="-7" y="-36" width="14" height="24" rx="6" fill="currentColor"/><path d="M5 -30 L15 -22" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M16 -36 L19 0" stroke="#fdf3e4" stroke-width="2.5"/><circle cy="-43" r="8" fill="#f2c39b"/><path d="M-9 -44a9 9 0 0 1 18 0Z" id="hat" fill="#fdf3e4"/></g>
+</svg>
+<div id="hud"><h1>Ascension</h1><div class="big" id="alt">0 m</div><div id="camp">Camp de base</div><div class="bar"><i id="lvl" style="width:0"></i></div><div id="next" style="font-size:14px"></div></div>
+</header>
+
+<style>
+nav{position:fixed;z-index:5;bottom:0;left:0;right:0;background:var(--dark);display:flex;justify-content:center;gap:4px;padding:8px 6px calc(8px + env(safe-area-inset-bottom,0px))}
+nav a{flex:1;min-height:52px;display:grid;place-items:center;align-content:center;gap:2px;border-radius:16px;color:var(--soft);font-weight:700;text-decoration:none;font-size:13px}
+nav a[aria-current=page]{background:var(--sun);color:var(--dark)}
+.ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#msg{background:var(--sun);color:var(--dark);font-weight:600;padding:12px 16px;text-align:center}
+#coach{position:relative;margin-top:-34px;padding-inline:16px}
+#coach>div{max-width:1048px;margin:auto;background:var(--coral);color:var(--dark);border-radius:28px;display:flex;gap:14px 22px;align-items:center;flex-wrap:wrap;padding:20px;box-shadow:0 14px 34px #04181d99}
+#coach p{font:800 clamp(18px,2.6vw,25px)/1.2 Unbounded,Figtree,sans-serif;flex:1 1 210px;overflow-wrap:anywhere}
+#coach button{background:var(--dark);color:var(--ink);min-height:56px;padding:12px 26px;font-size:18px}
+#ring{flex:none;width:78px;height:78px;border-radius:50%;background:conic-gradient(var(--dark) var(--p,0%),#c9553b 0);display:grid;place-items:center}
+#ring b{width:60px;height:60px;border-radius:50%;background:var(--coral);display:grid;place-items:center;font-size:18px}
+.hidehero{display:none}#loom{transition:transform 2.500s cubic-bezier(.2,.7,.2,1)}
+.glow{animation:gl 2.600s ease-in-out infinite}@keyframes gl{50%{opacity:.45}}
+.beast{display:block;width:100%;overflow:visible;transform-origin:50% 90%;animation:br 4.500s ease-in-out infinite}@keyframes br{50%{transform:scale(1.035,1.055)}}.beast.dead{animation:none;opacity:.35;filter:grayscale(1)}
+.hp{height:16px;border-radius:9px;background:#2a0a10;overflow:hidden;box-shadow:inset 0 0 0 2px #5c0e1c}.hp i{display:block;height:100%;background:linear-gradient(#ff5a3c,#a3120f);transition:width .8s}
+#boss{background:radial-gradient(circle at 30% 40%,#4a0f1c,#14060f 65%);border-radius:28px;padding:24px;margin-bottom:16px;display:grid;gap:12px 28px;align-items:center;overflow:hidden}#b-art{width:100%;max-width:440px;margin:auto}#b-info{display:grid;gap:10px}#b-info h2{font-size:clamp(25px,4vw,38px)}#b-info button{background:#c3201a;color:#fff;justify-self:start;min-height:54px;padding-inline:28px}@media(min-width:700px){#boss{grid-template-columns:1.1fr 1fr}}
+#mini{display:flex;width:100%;gap:14px;align-items:center;text-align:left;background:radial-gradient(circle at 20% 50%,#4a0f1c,#14060f 70%);border-radius:22px;padding:14px 18px;margin-bottom:16px}#m-art{flex:none;width:104px}#m-info{flex:1;display:grid;gap:6px;font-weight:400}#m-info strong{font-size:18px}
+#face{width:100vw;max-width:none;height:100dvh;max-height:none;margin:0;border-radius:0;background:radial-gradient(circle at 50% 38%,#5c0e1c,#14060f 58%,#050103);text-align:center;overflow-x:hidden}#face>div{min-height:100%;max-width:620px;margin:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}#x-art{width:min(460px,92vw,58vh)}#face[open] #x-art{animation:rise 1.600s cubic-bezier(.2,.8,.2,1) both}@keyframes rise{0%{transform:translateY(60px) scale(.35);opacity:0;filter:brightness(0)}65%{transform:scale(1.12);opacity:1;filter:brightness(1)}75%{transform:translate(-9px,3px) scale(1.1)}82%{transform:translate(8px,-4px) scale(1.08)}90%{transform:translate(-5px,2px) scale(1.03)}100%{transform:none}}#x-say{font-size:21px;font-style:italic;color:#ffb9a8}#x-n{font-size:clamp(25px,6vw,42px)}#x-go{background:#c3201a!important;color:#fff!important;min-height:60px;padding-inline:40px;font-size:19px}
+header.small{padding-top:0!important}header.small::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#07303aee 20%,#07303a88 60%,#07303a00)}header.small #hud{z-index:1}header.small svg{height:190px!important}
+@media(min-width:1000px){body{padding-left:200px;padding-bottom:40px}nav{right:auto;top:0;width:200px;flex-direction:column;justify-content:flex-start;padding:24px 12px;gap:8px}nav a{flex:none;display:flex;justify-content:flex-start;gap:12px;padding:0 16px;font-size:16px}header svg{height:max(320px,27vw)}#hud{left:max(24px,calc(50% - 524px))}#toast{margin-left:100px}}
+#week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:16px 0}
+#week button{padding:8px 0;display:grid;justify-items:center;gap:2px;background:var(--card);font-size:14px}
+#week button[aria-pressed=true]{background:var(--ink);color:var(--dark)}
+#week i{width:26px;height:6px;border-radius:4px;background:#06242c;overflow:hidden}#week i b{display:block;height:100%;background:var(--coral)}
+.cols{display:grid;gap:20px}@media(min-width:760px){.cols{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:start}.half{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.grp{margin:20px 0 10px}.grp:first-child{margin-top:0}
+.hab{display:flex;gap:12px;align-items:center;background:var(--card);border-radius:22px;padding:12px;margin-bottom:10px}
+.hab.on{background:#0f6b62}
+.hab .ck{flex:none;width:60px;height:60px;border-radius:50%;padding:5px;background:conic-gradient(var(--sun) var(--p,0%),var(--card2) 0);transition:transform .15s}.hab .ck:active{transform:scale(.88)}
+.hab .ck b{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:var(--dark);font-size:14px;color:var(--c,var(--soft))}
+.hab.on .ck b{background:var(--sun)}.ck b svg{width:28px;height:28px}.on .ck svg{animation:pop .35s}
+@keyframes pop{0%{transform:scale(.2)}70%{transform:scale(1.35)}}
+.hab strong{display:block;font-size:17px;overflow-wrap:anywhere}.hab div{flex:1}.hab small{font-size:14px;color:var(--soft);display:block;overflow-wrap:anywhere}
+.st{color:var(--sun);font-weight:700}
+.mini{flex:none;background:none;padding:0 8px;color:var(--soft);font-size:14px}
+.box{background:var(--card);border-radius:22px;padding:20px;margin-bottom:16px}.box>*+*{margin-top:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.top{display:flex;gap:10px;align-items:center}.top .mini{margin-left:auto}
+.top input{width:26px;height:26px;accent-color:var(--sun);flex:none}.top label{display:flex;gap:10px;align-items:center;min-height:44px;overflow-wrap:anywhere}
+.top input:checked+span{text-decoration:line-through;color:var(--soft)}
+#ftop,#frule{display:flex;gap:8px}#ftop button,#frule button{flex:none}
+.qd{display:flex;gap:12px;align-items:center;min-height:40px}.qd i{flex:none;width:28px;height:28px;border-radius:50%;background:var(--dark);display:grid;place-items:center}.qd.ok i{background:var(--sun)}.qd.ok{color:var(--soft)}.qd i svg{width:18px}.qd span:last-child{margin-left:auto;font-weight:700;color:var(--sun);white-space:nowrap}
+.duel{display:grid;gap:8px}.duel .bar i.sh{background:#a98aa8}
+body{background:radial-gradient(1000px 700px at 85% 420px,#0f4d58,transparent),radial-gradient(900px 800px at 10% 1300px,#2c2348,transparent),var(--bg)}
+.box,.hab,.bd,#week button{background:linear-gradient(165deg,#14586a,#0b3d4a);box-shadow:inset 0 1px #ffffff1f,0 8px 22px #04181d59}
+.hab.on{background:linear-gradient(165deg,#178576,#0c594f)}#week button[aria-pressed=true]{background:var(--ink)}.sunbox,#sos{background:linear-gradient(165deg,#ff8f70,#f2603f)}
+#coach>div{background:linear-gradient(165deg,#ff9274,#f2603f)}#ring b{background:#f97a59}#score{background:linear-gradient(165deg,#ffe27a,#ffc21f)}
+button.go,#coach button{box-shadow:inset 0 -4px #0003;transition:transform .12s,filter .12s}button.go:hover{filter:brightness(1.08)}button.go:active,#coach button:active{transform:translateY(2px)}
+.bar i{background-image:linear-gradient(#fff5,#fff0)}main section:not([hidden]){animation:inn .35s ease-out}@keyframes inn{from{opacity:0;transform:translateY(10px)}}
+header svg>g:first-of-type circle{animation:gl 3s ease-in-out infinite}header svg>g:first-of-type circle:nth-child(2n){animation-delay:1.300s}
+</style>
+<div id="msg" role="status" hidden></div>
+<div id="coach"><div><div id="ring" role="img"><b id="ring-t">–</b></div><p id="c-txt">Chargement de ton ascension…</p><button id="c-go" hidden>Go</button></div></div>
+<main>
+<section class="wrap" id="v-jour">
+ <div class="row"><h2 id="dayt">Aujourd'hui</h2><button class="go push" id="add">Ajouter une habitude</button></div>
+ <div id="week"></div>
+ <div class="cols"><div id="habs"></div><aside>
+  <button id="mini" data-face="1" hidden><span id="m-art"></span><span id="m-info"></span></button>
+  <div class="box" id="oath"></div>
+  <div class="box"><h3>Tes 3 missions du jour</h3><p class="soft">Ce qui doit être fait, quoi qu'il arrive.</p><div id="tops"></div><form id="ftop" autocomplete="off"><input type="text" id="top-in" maxlength="80" aria-label="Nouvelle mission" placeholder="Une mission précise"><button class="go">Ajouter</button></form></div>
+  <div class="box" id="dq"></div>
+  <div class="box" id="bilan"></div></aside></div>
+</section>
+
+<style>
+#clock{display:block;width:min(340px,80vw);margin:20px auto}
+#v-focus{text-align:center}#v-focus .opts,#v-focus select{max-width:460px;margin:12px auto}
+select{width:100%;min-height:48px;border-radius:12px;border:2px solid var(--card2);background:var(--dark);padding:8px 12px;font-size:16px}
+</style>
+<section class="wrap" id="v-focus" hidden>
+ <h2>Concentration</h2><p class="soft" id="f-sub">Téléphone retourné, une seule tâche. Chaque minute vaut 1 m.</p>
+ <svg id="clock" viewBox="0 0 200 200"><circle cx="100" cy="100" r="88" fill="none" stroke="#0d4350" stroke-width="16"/><circle id="f-ring" cx="100" cy="100" r="88" fill="none" stroke="#ffd447" stroke-width="16" stroke-linecap="round" pathLength="100" stroke-dasharray="0 200" transform="rotate(-90 100 100)"/><text id="f-time" x="100" y="113" text-anchor="middle" fill="#f3fbf8" font-size="36" font-weight="800" font-family="Unbounded,Figtree,sans-serif">25:00</text></svg>
+ <div id="f-set"><select id="f-hab" aria-label="Habitude travaillée"></select><div class="opts" id="f-min"></div><button class="go" id="f-go" style="min-height:58px;padding:12px 40px;font-size:19px">Démarrer</button></div>
+ <div id="f-run" hidden><h3 id="f-name"></h3><button id="f-stop" style="margin-top:16px">Arrêter et compter les minutes faites</button></div>
+ <p id="f-tot" class="soft" style="margin:20px 0"></p><button data-urge="1">J'ai envie de décrocher</button>
+</section>
+
+<style>
+#sos{background:var(--coral);color:var(--dark);display:flex;flex-wrap:wrap;gap:14px;align-items:center}#sos>*{margin:0}#sos div{flex:1 1 260px}#sos button{background:var(--dark);color:var(--ink);min-height:56px}
+#rules{margin:0;padding:0;list-style:none}#rules li{display:flex;gap:12px;align-items:center;font-weight:700;font-size:18px;min-height:48px;overflow-wrap:anywhere}#rules .ic{color:var(--sun)}#rules .mini{margin-left:auto}
+.packs{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin:16px 0}.packs .box{margin:0;display:flex;flex-direction:column}.packs button{margin-top:auto}.packs ul{margin:10px 0 14px;padding-left:18px}
+.sw{display:flex!important;align-items:center;gap:12px;min-height:44px}.sw input{width:26px;height:26px;accent-color:var(--sun);flex:none}
+</style>
+<section class="wrap" id="v-disc" hidden>
+ <h2>Discipline</h2>
+ <div class="box" id="sos" style="margin-top:16px"><div><h3>Sur le point de craquer ?</h3><p>L'envie monte, puis redescend. Tiens 90 secondes avant de décider.</p></div><button data-urge="1">Tenir 90 secondes</button></div>
+ <div class="cols half"><div class="box"><h3>Ton code</h3><p class="soft">Jusqu'à 5 règles non négociables. Elles s'affichent quand tu flanches.</p><ul id="rules"></ul><form id="frule" autocomplete="off"><input type="text" id="rule-in" maxlength="80" aria-label="Nouvelle règle" placeholder="Jamais deux jours ratés de suite"><button class="go">Ajouter</button></form></div>
+ <div class="box"><h3>Mode strict</h3><p class="soft">Chaque journée se ferme pour de bon le lendemain à midi. Plus de rattrapage, plus de triche.</p><label class="sw"><input type="checkbox" id="s-strict">Activer le mode strict</label><h3 style="margin-top:18px">Ton du coach</h3><div class="opts" id="s-tone"></div></div></div>
+ <div class="row" style="margin-top:14px"><h2>Contrats</h2><button class="go push" id="addc">Signer un contrat</button></div>
+ <p class="soft" style="margin:8px 0 16px">Une habitude, une durée, un enjeu. Contrat tenu : +5 m par jour signé.</p>
+ <div id="cons"></div>
+ <h2 style="margin-top:28px">Programmes prêts à suivre</h2><div class="packs" id="packs"></div>
+</section>
+
+<style>
+#gems{display:flex;gap:8px;align-items:center;font:800 20px Unbounded,sans-serif;color:#7fe6d6}
+.shop{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:16px 0 28px}.shop .box{margin:0;text-align:center;display:flex;flex-direction:column;align-items:center}.shop .box.eq{outline:3px solid var(--sun)}.shop button{width:100%;margin-top:auto;padding-inline:8px}.shop .sw1{width:64px;height:64px;border-radius:50%;margin-bottom:10px;border:4px solid var(--dark)}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;margin:16px 0 28px}
+.bd{background:var(--card);border-radius:22px;padding:16px;text-align:center;font-size:14px;color:var(--soft)}
+.bd svg{width:64px;display:block;margin:0 auto 8px}.bd strong{display:block;color:var(--ink);font-size:16px}.bd.off svg{opacity:.35;filter:grayscale(1)}
+.jump{display:flex;gap:8px;overflow-x:auto;margin:14px 0}.jump button{flex:none}
+</style>
+<section class="wrap" id="v-aventure" hidden>
+ <div class="row"><h2>Aventure</h2><div id="gems" class="push"></div></div>
+ <div class="jump"><button data-go="a-shop">Équipement</button><button data-go="a-rew">Récompenses</button><button data-go="a-bad">Badges</button></div>
+ <div id="boss"><div id="b-art"></div><div id="b-info"></div></div>
+ <div class="cols half"><div class="box duel" id="duel"></div><div class="box" id="quest"></div></div>
+ <h2 id="a-shop" style="margin-top:14px">Équipement</h2><p class="soft" style="margin-top:6px">Les cristaux viennent des quêtes, des boss, des niveaux et de l'altitude.</p><div class="shop" id="shop"></div>
+ <div class="row" id="a-rew"><h2>Tes vraies récompenses</h2><button class="go push" id="addr">Ajouter une récompense</button></div>
+ <p class="soft" style="margin:8px 0 16px">Un plaisir à t'offrir quand tu atteins une altitude.</p><div id="rews"></div>
+ <h2 id="a-bad" style="margin-top:28px">Badges <span id="bcount" class="soft" style="font-size:16px"></span></h2><div class="badges" id="badges"></div>
+</section>
+
+<style>
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:16px 0}
+.stats .box{margin:0}.stats .big{font-size:26px;color:var(--sun)}
+#score{display:flex;gap:8px 28px;align-items:center;flex-wrap:wrap;background:var(--sun);color:var(--dark);border-radius:24px;padding:22px;margin-top:16px}
+#score .big{font-size:clamp(56px,12vw,92px)}#score div:last-child{flex:1 1 240px}
+#m30{display:flex;align-items:flex-end;gap:3px;height:150px;border-bottom:2px solid var(--card2)}#m30 i{flex:1;background:var(--sun);border-radius:5px 5px 0 0;min-height:2px}#m30 i.lo{background:var(--card2)}
+.cmp{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px 16px}.cmp b:nth-child(3n){min-width:56px;text-align:right}
+#radar{display:block;width:100%;max-width:320px;margin:auto}#radar text{fill:var(--ink);font-size:13px;font-weight:700}
+#heat{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,1fr);gap:4px;grid-auto-columns:minmax(0,30px)}#heat i{aspect-ratio:1;border-radius:5px;background:#06242c}
+.hb{display:grid;gap:4px}.hb .row{flex-wrap:nowrap;justify-content:space-between}.lst{display:grid;gap:14px}
+</style>
+<section class="wrap" id="v-progres" hidden>
+ <h2>Progrès</h2><div id="score"></div><div class="stats" id="stats"></div>
+ <div class="cols half"><div>
+  <div class="box"><h3>Mètres gagnés, 30 derniers jours</h3><div id="m30" role="img" aria-label="Mètres gagnés par jour"></div><p class="soft" id="m30t"></p></div>
+  <div class="box"><h3>Cette semaine contre la précédente</h3><p class="soft" style="font-size:14px">Au même jour de la semaine.</p><div class="cmp" id="cmp"></div></div>
+  <div class="box"><h3>Régularité sur 30 jours</h3><div id="rates" class="lst"></div></div>
+  <div class="box"><h3>Tes journaux</h3><div id="journal" class="lst"></div></div></div><div>
+  <div class="box"><h3>Tes domaines</h3><svg id="radar" viewBox="0 0 300 240" role="img" aria-label="Niveau par domaine"></svg><p id="rad-t" class="soft"></p></div>
+  <div class="box"><h3>Réussite par jour de la semaine</h3><div id="dows" class="lst" style="gap:8px"></div><p id="weak"></p></div>
+  <div class="box"><h3>Ce qui te freine</h3><div id="blocks" class="lst" style="gap:8px"></div></div>
+  <div class="box"><h3>Tes 12 dernières semaines</h3><div id="heat" role="img" aria-label="Calendrier des 12 dernières semaines"></div><p class="soft" style="font-size:14px">Une colonne par semaine, du lundi au dimanche.</p></div>
+  <div class="box"><label class="sw"><input type="checkbox" id="s-sound">Sons</label></div>
+  <div class="box" id="mydata"><h3>Tes données</h3><p class="soft">Copie-les pour les sauvegarder ou les passer dans une autre version de l’appli.</p><button id="x-copy">Copier mes données</button><label>Importer une sauvegarde<textarea id="x-in" rows="3" placeholder="Colle ici le texte copié" spellcheck="false"></textarea></label><button id="x-imp">Importer</button></div>
+  <div class="box" id="y-inst"><h3>Installer l'appli</h3><p id="y-how">Dans Chrome ou Edge : menu, puis « Installer Ascension » ou « Ajouter à l'écran d'accueil ».</p><button class="go" id="y-go" hidden>Installer Ascension</button></div>
+  <div class="box"><h3>Synchroniser téléphone et PC</h3><form id="y-form" autocomplete="off" style="display:grid;gap:10px"><p class="soft">Tes données passent par un dépôt GitHub privé à toi. Le jeton reste sur cet appareil.</p><label>Dépôt privé<input type="text" id="y-repo" required placeholder="compte/ascension-data" autocapitalize="off" spellcheck="false"></label><label>Jeton GitHub<input type="password" id="y-tok" required autocomplete="off" style="width:100%;min-height:46px;border-radius:12px;border:2px solid var(--card2);background:var(--dark);padding:8px 12px"></label><button class="go">Connecter</button></form><div id="y-on" hidden><p>Relié à <strong id="y-name" style="overflow-wrap:anywhere"></strong></p><div class="row" style="margin-top:10px"><button id="y-now">Synchroniser maintenant</button><button class="no" id="y-off">Déconnecter</button></div></div><p id="y-st" class="soft" role="status"></p></div></div></div>
+</section>
+</main>
+<nav aria-label="Sections" id="nav"></nav>
+<style>#urge{width:100vw;max-width:none;height:100dvh;max-height:none;margin:0;border-radius:0;background:#0a3f4d;text-align:center}#urge>div{min-height:100%;max-width:560px;margin:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}#air{width:210px;height:210px;border-radius:50%;background:#2ba597;display:grid;place-items:center;font:800 44px Unbounded,sans-serif;animation:air 10s ease-in-out infinite}@keyframes air{0%,100%{transform:scale(.72)}40%{transform:scale(1.1)}}#u-why{font-size:18px}</style>
+<dialog id="face" aria-labelledby="x-n"><div><div id="x-art"></div><p id="x-say"></p><h2 id="x-n"></h2><p id="x-hp"></p><button class="go" id="x-go">Je l’affronte</button><button class="no" data-close>Plus tard</button></div></dialog>
+<dialog id="urge" aria-labelledby="u-t"><div><h2 id="u-t">Tiens. L'envie va redescendre.</h2><p id="u-b">Inspire quand le cercle grandit</p><div id="air">90</div><div id="u-why"></div><button class="go" id="u-ok" style="min-height:56px">J'ai tenu</button><button class="no" id="u-ko">J'ai craqué</button></div></dialog>
+<style>
+dialog{border:0;border-radius:24px;background:var(--card);color:var(--ink);padding:22px;width:min(480px,calc(100vw - 24px));max-height:90vh;overflow:auto}
+dialog::backdrop{background:#04181dcc}
+dialog form{display:grid;gap:14px;margin-top:14px}
+label,fieldset{display:grid;gap:6px;font-weight:600;border:0;padding:0;margin:0}
+input[type=text],input[type=number],textarea{width:100%;min-height:46px;border-radius:12px;border:2px solid var(--card2);background:var(--dark);padding:8px 12px;font:inherit;font-size:16px;color:inherit}
+::placeholder{color:#8fb5b9}
+.opts{display:flex;gap:6px;flex-wrap:wrap}.opts label{position:relative;flex:1 1 auto}
+.opts input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.opts span{display:grid;place-items:center;min-height:44px;padding:4px 8px;border-radius:12px;background:var(--dark);text-align:center}
+.opts input:checked+span{background:var(--sun);color:var(--dark)}.opts input:focus-visible+span{outline:3px solid var(--ink)}
+legend{padding:0;margin-bottom:6px}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#toast{position:fixed;z-index:9;width:max-content;bottom:84px;left:50%;transform:translate(-50%,40px);opacity:0;pointer-events:none;transition:.3s;background:var(--ink);color:var(--dark);border-radius:16px;padding:8px 16px;font-weight:700;display:flex;gap:10px;align-items:center;max-width:calc(100vw - 32px)}
+#toast.up{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+#toast button{background:var(--dark);color:var(--ink);padding:6px 12px}
+#party{text-align:center}#party .big{font-size:30px;color:var(--sun);margin:8px 0;overflow-wrap:anywhere}
+#go{width:100vw;max-width:none;height:100dvh;max-height:none;margin:0;border-radius:0;background:var(--coral);color:var(--dark)}
+#go>div{min-height:100%;max-width:640px;margin:auto;display:flex;flex-direction:column;justify-content:center;gap:16px}
+#go .big{font-size:clamp(34px,9vw,64px);overflow-wrap:anywhere}#go p{font-size:19px}
+#go button{min-height:60px;font-size:18px;background:var(--dark);color:var(--ink)}#go .no{background:none;color:var(--dark)}#go .main{background:var(--sun);color:var(--dark)}
+.cf{position:fixed;z-index:20;top:-20px;width:11px;height:17px;pointer-events:none;animation:fall 2.4s ease-in forwards}
+@keyframes fall{to{transform:translate(var(--x),108vh) rotate(720deg)}}
+</style>
+<dialog id="dh" aria-labelledby="dht"><h2 id="dht">Nouvelle habitude</h2><form id="fh" autocomplete="off">
+<div class="opts" id="h-kind"></div>
+<label>Nom<input type="text" id="h-name" maxlength="60" required placeholder="Lire 10 pages"></label>
+<label>Quand et où (facultatif)<input type="text" id="h-cue" maxlength="100" placeholder="Après le café, à mon bureau"></label>
+<label>Pourquoi tu ne lâcheras pas (facultatif)<input type="text" id="h-why" maxlength="120" placeholder="Pour décrocher des écrans le soir"></label>
+<fieldset><legend>Domaine</legend><div class="opts" id="h-cat"></div></fieldset>
+<fieldset><legend>Moment</legend><div class="opts" id="h-mom"></div></fieldset>
+<div class="two"><label>Objectif par jour<input type="number" id="h-goal" min="1" max="999" required></label><label>Unité (facultatif)<input type="text" id="h-unit" maxlength="16" placeholder="verres"></label></div>
+<fieldset><legend>Difficulté</legend><div class="opts" id="h-xp"></div></fieldset>
+<fieldset><legend>Jours prévus</legend><div class="opts" id="h-days"></div></fieldset>
+<p id="h-err" style="color:var(--sun)" hidden>Choisis au moins un jour.</p>
+<div class="row"><button class="go">Enregistrer</button><button type="button" class="no" data-close>Annuler</button><button type="button" class="no push" id="h-del">Supprimer</button></div></form></dialog>
+<dialog id="dr" aria-labelledby="drt"><h2 id="drt">Nouvelle récompense</h2><form id="fr" autocomplete="off">
+<label>Récompense<input type="text" id="r-name" maxlength="60" required placeholder="Une soirée resto"></label>
+<label>Altitude à atteindre, en mètres<input type="number" id="r-alt" min="10" max="1000000" step="10" required></label>
+<div class="row"><button class="go">Enregistrer</button><button type="button" class="no" data-close>Annuler</button></div></form></dialog>
+<dialog id="dc" aria-labelledby="dct"><h2 id="dct">Contrat avec toi-même</h2><form id="fc" autocomplete="off">
+<label>Je m'engage à tenir<select id="k-hab" required></select></label>
+<fieldset><legend>Pendant</legend><div class="opts" id="k-n"></div></fieldset>
+<label>Si je tiens, je m'offre<input type="text" id="k-win" maxlength="80" placeholder="Un nouveau jeu"></label>
+<label>Si je lâche, je dois<input type="text" id="k-lose" maxlength="80" placeholder="Faire le ménage de tout l'appart"></label>
+<p class="soft">Un jour raté est toléré tous les 10 jours. Au-delà, le contrat est rompu.</p>
+<div class="row"><button class="go">Je signe</button><button type="button" class="no" data-close>Pas encore</button></div></form></dialog>
+<dialog id="db" aria-labelledby="dbt"><h2 id="dbt">Bilan du soir</h2><form id="fb" autocomplete="off">
+<label>Ma victoire du jour<input type="text" id="b-win" maxlength="160"></label>
+<fieldset><legend>Ce qui m'a freiné</legend><div class="opts" id="b-block"></div></fieldset>
+<label>Demain, si ça recommence, alors je…<input type="text" id="b-plan" maxlength="160" placeholder="pose le téléphone dans l'autre pièce"></label>
+<label>Ma première mission de demain<input type="text" id="b-next" maxlength="80"></label>
+<div class="row"><button class="go">Clore la journée</button><button type="button" class="no" data-close>Annuler</button></div></form></dialog>
+<dialog id="go" aria-labelledby="g-name"><div><p id="g-top"></p><h2 class="big" id="g-name"></h2><p id="g-why"></p><button class="main" id="g-done">C'est fait</button><button id="g-two">Juste 2 minutes pour démarrer</button><button id="g-foc">Session de 25 minutes</button><button class="no" id="g-skip">Passer à une autre</button><button class="no" data-close>Fermer</button></div></dialog>
+<dialog id="party"><p id="p-top"></p><div class="big" id="p-big"></div><p id="p-txt"></p><div class="row" style="justify-content:center;margin-top:16px"><button class="go" id="p-act" hidden></button><button data-close>Continuer</button></div></dialog>
+<div id="toast" role="status"><span></span><button hidden>Annuler</button></div>
+
+<script src="data.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const J=['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'],JL=['lundi','mardi','mercredi','jeudi','vendredi','samedi','dimanche'],FULL=20,QR=60,TOP=15,REV=10;
+const key=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const dt=k=>{const[a,b,c]=k.split('-').map(Number);return new Date(a,b-1,c,12)};
+const add=(k,n)=>{const d=dt(k);d.setDate(d.getDate()+n);return key(d)};
+const dow=k=>(dt(k).getDay()+6)%7,today=()=>key(new Date()),monday=k=>add(k,-dow(k));
+const nf=n=>Math.round(n).toLocaleString('fr-FR'),pl=(n,s)=>n+' '+s+(n>1?'s':'');
+const long=k=>dt(k).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
+const CAMPS=['Camp de base','Lisière des pins','Refuge du lac','Crête des vents','Camp des nuages','Glacier bleu','Arête du matin','Balcon des étoiles','Toit du monde'];
+const campName=l=>CAMPS[l-1]||'Sommet inconnu n° '+(l-CAMPS.length);
+const floor=l=>50*l*(l-1);
+const QUESTS=[{t:'Coche au moins une habitude 5 jours cette semaine',n:5,f:w=>w.active},{t:'Réussis 3 journées complètes cette semaine',n:3,f:w=>w.full},{t:'Coche 10 habitudes cette semaine',n:10,f:w=>w.checks}];
+const questOf=m=>QUESTS[Math.round(dt(m).getTime()/6048e5)%QUESTS.length];
+const MOM=[['matin','Matin'],['jour','Journée'],['soir','Soir'],['','N’importe quand']];
+const BLK=['Fatigue','Téléphone','Manque de temps','Oubli','Pas envie','Imprévu','Rien'];
+const PRE=[['Boire de l’eau|corps',10,'',6,'verres'],['Faire mon lit|foyer',10,'matin'],['Bouger 20 minutes|corps',20,'jour'],['Lire 10 pages|esprit',20,'soir'],['Avancer 30 min sur un projet|travail',30,'jour'],['Écran coupé avant minuit|esprit',30,'soir'],['Pas de réseaux avant midi|esprit',30,'matin',1,'','eviter']];
+const RANK=[[0,'En éveil','Chaque habitude cochée fait monter ce score. Vise petit, mais tous les jours.'],[40,'Apprenti','La base est là. Protège ton jour le plus fragile.'],[60,'Solide','Tu tiens plus souvent que tu ne lâches. Continue.'],[80,'Discipliné','Tu fais ce que tu as dit. C’est rare.'],[95,'Inarrêtable','Presque rien ne t’arrête. Tu peux monter la difficulté.']];
+let S={habits:[],days:{},rewards:[],contracts:[],settings:{}},ok={},ready=false,col=null,sel=today(),now=today(),editing=null,T={},F=null,skip=[],goId=null;
+
+const D=k=>S.days[k]||{},vals=k=>Object.values(D(k).done||{}).filter(v=>v>0),hab=id=>S.habits.find(h=>h.id===id);
+const live=()=>S.habits.filter(h=>!h.archived),goal=h=>h.goal||1;
+const due=(h,k)=>h.days.includes(dow(k))&&h.created<=k&&(!h.archived||k<h.archived);
+const isDone=(h,k)=>(D(k).done?.[h.id]||0)>0,cnt=(h,k)=>D(k).cnt?.[h.id]??(isDone(h,k)?goal(h):0);
+const tops=k=>Array.isArray(D(k).top)?D(k).top:[];
+function contract(c){const h=hab(c.hid),t=today(),end=add(c.start,c.n-1),max=Math.floor(c.n/10);let miss=0,held=0,left=0;
+ for(let k=c.start;k<=end;k=add(k,1)){if(h&&!h.days.includes(dow(k)))continue;if(h&&isDone(h,k))held++;else if(k<t)miss++;else left++}
+ return{h,end,max,miss,held,left,total:held+miss+left,st:miss>max?'rompu':left?'cours':'tenu'}}
+function compute(){
+ const t=today(),all=Object.keys(S.days),ks=all.filter(k=>vals(k).length).sort(),W={};
+ let alt=0,checks=0,full=0,best=0,run=0,jok=0,comeback=false,foc=0,revs=0,topOk=0;
+ for(const k of all){const d=D(k),o=tops(k).filter(x=>x.ok).length;topOk+=o;foc+=d.foc||0;if(d.rev)revs++;alt+=o*TOP+Math.min(d.foc||0,120)+(d.rev?REV:0)}
+ for(const k of ks){const v=vals(k),w=W[monday(k)]??={active:0,full:0,checks:0};
+  alt+=v.reduce((a,b)=>a+b,0);checks+=v.length;w.active++;w.checks+=v.length;if(D(k).full){alt+=FULL;full++;w.full++}}
+ let quests=0;for(const m in W){const q=questOf(m);if(q.f(W[m])>=q.n){alt+=QR;quests++}}
+ ks.forEach((k,i)=>{if(i&&ks[i-1]<add(k,-3))comeback=true});
+ // un joker gagné tous les 7 jours actifs d'affilée, 2 au maximum, utilisé tout seul
+ if(ks.length)for(let k=ks[0];k<=t;k=add(k,1)){if(vals(k).length){run++;best=Math.max(best,run);if(run%7===0)jok=Math.min(2,jok+1)}else if(k!==t&&S.habits.some(h=>due(h,k))){if(jok)jok--;else run=0}}
+ let kept=0;for(const c of S.contracts)if(contract(c).st==='tenu'){kept++;alt+=c.n*5}
+ let p=0,c=0;for(let i=0;i<14;i++){const k=add(t,-i);for(const h of S.habits)if(due(h,k)&&(i||isDone(h,k))){p+=h.xp;if(isDone(h,k))c+=h.xp}}
+ // l'Ombre : 70 % de ce qui est prévu cette semaine, elle avance entre 7 h et 22 h
+ let me=0,sh=0;const n=new Date(),fr=Math.max(0,Math.min(1,(n.getHours()+n.getMinutes()/60-7)/15));
+ for(let k=monday(t);k<=t;k=add(k,1)){me+=vals(k).reduce((a,b)=>a+b,0);for(const h of S.habits)if(due(h,k))sh+=h.xp*.7*(k===t?fr:1)}
+ let l=1;while(alt>=floor(l+1))l++;
+ return T={alt,checks,full,quests,best,run,jok,comeback,foc,revs,topOk,kept,me,sh,score:p?Math.round(c/p*100):null,l,week:W[monday(t)]||{active:0,full:0,checks:0}};
+}
+function streak(h){let n=0;const t=today();for(let k=t;k>=h.created;k=add(k,-1)){if(!h.days.includes(dow(k)))continue;if(isDone(h,k))n++;else if(k!==t)break}return n}
+const rem=()=>{const t=today(),H=new Date().getHours(),m=H<12?'matin':H<18?'jour':'soir',o={matin:0,jour:1,soir:2},r=h=>!h.moment?1.5:h.moment===m?0:o[h.moment]<o[m]?1:3;return S.habits.filter(h=>due(h,t)&&!isDone(h,t)).sort((a,b)=>r(a)-r(b))};
+function coach(){
+ const t=today(),y=add(t,-1),r=rem(),H=new Date().getHours(),hard=S.settings.tone!=='doux',n=r[0]?.name;
+ if(!live().length)return'Choisis une habitude. Une seule suffit pour commencer.';
+ if(!S.habits.some(h=>due(h,t)))return'Rien de prévu aujourd’hui. Récupère, et reviens demain.';
+ if(D(t).low)return vals(t).length?'Minimum tenu, ta série est sauve. Tu peux t’arrêter là, sans culpabiliser.':`Journée minimum. Une seule chose compte : ${n}.`;
+ if(!r.length)return D(t).rev?'Journée bouclée, bilan fait. Tu as tenu parole.':hard?'Tout est fait. C’est ça, la discipline.':'Tout est fait. Tu peux être fier de ta journée.';
+ if(!vals(t).length&&S.habits.some(h=>due(h,y))&&!vals(y).length)return hard?`Hier, zéro. On ne rate jamais deux fois. Maintenant : ${n}.`:`Hier n’a pas marché, ça arrive. Repars avec une seule : ${n}.`;
+ if(H>=20)return hard?`Il est ${H} h. Il reste ${pl(r.length,'habitude')}. Pas d’excuse : ${n}.`:`Il est ${H} h, il reste ${pl(r.length,'habitude')}. Fais juste celle-ci : ${n}.`;
+ if(T.sh>T.me+5)return hard?`L’Ombre est devant toi. Reprends la tête : ${n}.`:`L’Ombre a pris un peu d’avance. Un pas suffit : ${n}.`;
+ return hard?`Pas de négociation. Maintenant : ${n}.`:`Prochain petit pas : ${n}.`;
+}
+
+const tick='<svg class="tk" viewBox="0 0 24 24" fill="none" stroke="#06242c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg>';
+const bar=(p,c='')=>`<div class="bar"><i class="${c}" style="width:${Math.max(0,Math.min(100,p))}%"></i></div>`;
+const hb=(n,v,p)=>`<div class="hb"><div class="row"><strong>${esc(n)}</strong><span>${v}</span></div>${bar(p)}</div>`;
+function render(){
+ const foc=document.activeElement?.id;compute();adventure();const t=today();
+ $('alt').textContent=nf(T.alt)+' m';$('camp').textContent='Niveau '+T.l+', '+campName(T.l);
+ const a=floor(T.l),b=floor(T.l+1),p=(T.alt-a)/(b-a);
+ $('lvl').style.width=p*100+'%';$('next').textContent='Encore '+nf(b-T.alt)+' m avant : '+campName(T.l+1);
+ const path=$('path'),L=path.getTotalLength(),pt=path.getPointAtLength(L*p),sp=Math.max(0,Math.min(1,p+(T.sh-T.me)/(b-a))),s2=path.getPointAtLength(L*sp);
+ $('hero-me').setAttribute('transform',`translate(${pt.x} ${pt.y})`);$('done-path').setAttribute('stroke-dasharray',L*p+' 9999');$('done-path').style.visibility=p?'visible':'hidden';
+ $('hero-sh').setAttribute('transform',`translate(${s2.x-(Math.abs(sp-p)<.04?24:0)} ${s2.y})`);$('hero-sh').style.display=T.sh>0?'':'none';
+ for(const i of['add','addr','addc','f-go'])$(i).disabled=!ready;
+ if(ready){$('c-txt').textContent=coach();const r=rem();$('c-go').hidden=!!live().length&&!r.length&&!!D(t).rev;$('c-go').textContent=!live().length?'Choisir':r.length?'J’y vais':'Faire mon bilan'}
+ // jour
+ $('dayt').textContent=sel===t?'Aujourd’hui':sel===add(t,-1)?'Hier':long(sel);
+ $('week').innerHTML=[6,5,4,3,2,1,0].map(n=>{const k=add(t,-n),d=S.habits.filter(h=>due(h,k)),c=d.filter(h=>isDone(h,k)).length;
+  return `<button id="d-${k}" data-day="${k}" aria-pressed="${k===sel}" aria-label="${dt(k).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric'})}, ${c} sur ${d.length}">${J[dow(k)]}<strong>${dt(k).getDate()}</strong><i><b style="width:${d.length?c/d.length*100:0}%"></b></i></button>`}).join('');
+ if(ready){
+  const list=S.habits.filter(h=>due(h,sel)||isDone(h,sel)),rest=live().filter(h=>!list.includes(h));
+  const card=h=>{const on=isDone(h,sel),s=streak(h),g=goal(h),c=cnt(h,sel),id=esc(h.id);return `<div class="hab${on?' on':''}"><button class="ck" id="c-${id}" data-ck="${id}" aria-pressed="${on}" aria-label="${esc(h.name)}${g>1?`, ${c} sur ${g}`:''}" style="--p:${Math.min(100,c/g*100)}%;--c:${catOf(h)[2]}"><b>${g>1&&!on?c+'/'+g:on?tick:ico(catOf(h)[0])}</b></button><div><strong>${esc(h.name)}</strong>${h.cue?`<small>${esc(h.cue)}</small>`:''}${h.why?`<small>${esc(h.why)}</small>`:''}<small>${h.kind==='eviter'?'À éviter, coche si tu as tenu · ':''}${g>1?`${c} sur ${g} ${esc(h.unit||'')} · `:''}+${h.xp} m${s>1?` · <span class="st">${s} fois de suite</span>`:''}</small></div>${g>1&&c?`<button class="mini" id="m-${id}" data-less="${id}" aria-label="Retirer un à ${esc(h.name)}">−1</button>`:''}<button class="mini" id="e-${id}" data-ed="${id}" aria-label="Modifier ${esc(h.name)}">Modifier</button></div>`};
+  $('habs').innerHTML=live().length||list.length?(MOM.map(([m,n])=>{const x=list.filter(h=>(h.moment||'')===m);return x.length?`<h3 class="grp">${n}</h3>`+x.map(card).join(''):''}).join('')||'<div class="box"><h3>Rien de prévu ce jour-là</h3><p class="soft">Profites-en pour récupérer.</p></div>')
+   +(D(sel).full?`<p class="box"><strong>Journée complète : +${FULL} m de bonus.</strong></p>`:'')
+   +(rest.length?`<h3 class="grp">Pas prévu ce jour-là</h3><div class="chips">${rest.map(h=>`<button id="e-${esc(h.id)}" data-ed="${esc(h.id)}">${esc(h.name)}</button>`).join('')}</div>`:'')
+   :`<div class="box"><h3>Prépare ton sac</h3><p>Commence avec une à trois habitudes, assez petites pour les tenir un mauvais jour. Touche une idée pour l’ajouter :</p><div class="chips">${PRE.map((x,i)=>`<button id="p-${i}" data-pre="${i}">${esc(x[0].split('|')[0])}</button>`).join('')}</div></div>`;
+ }
+ const tp=tops(sel);$('tops').innerHTML=tp.map((x,i)=>`<div class="top"><label><input type="checkbox" id="t-${i}" data-top="${i}"${x.ok?' checked':''}><span>${esc(x.t)}</span></label><button class="mini" id="tx-${i}" data-tx="${i}" aria-label="Retirer ${esc(x.t)}">Retirer</button></div>`).join('');$('ftop').hidden=tp.length>2||!ready;
+ const mx=Math.max(T.me,T.sh,1),df=Math.round(T.me-T.sh);
+ $('duel').innerHTML=`<h3>Duel contre l’Ombre</h3><p class="soft">Elle tient 70 % de ce que tu as prévu cette semaine. Reste devant.</p><strong>Toi, ${nf(T.me)} m</strong>${bar(T.me/mx*100)}<strong>L’Ombre, ${nf(T.sh)} m</strong>${bar(T.sh/mx*100,'sh')}<p>${!T.sh&&!T.me?'Le duel commence avec ta première habitude.':df>=0?`Tu mènes de ${nf(df)} m.`:`Elle mène de ${nf(-df)} m.`}</p>`;
+ const rv=D(sel).rev;$('bilan').innerHTML=`<h3>Bilan du soir</h3>`+(rv?`<p>${rv.win?'Victoire : '+esc(rv.win):'Journée close.'}</p>${rv.plan?`<p>Si ça recommence : ${esc(rv.plan)}</p>`:''}`:`<p class="soft">Deux minutes pour comprendre ta journée et préparer la suivante. +${REV} m</p>`)+`<button id="b-open" data-bilan="1"${ready?'':' disabled'}>${rv?'Modifier':'Faire le bilan'}</button>`;
+ const q=questOf(monday(t)),v=Math.min(q.n,q.f(T.week));
+ $('quest').innerHTML=`<h3>Défi de la semaine</h3><p>${q.t}</p>${bar(v/q.n*100)}<p class="soft">${v>=q.n?`Réussi, +${QR} m`:`${v} sur ${q.n}, pour +${QR} m`}</p>`;
+ // focus
+ const fh=$('f-hab').value;$('f-hab').innerHTML='<option value="">Travail libre</option>'+live().map(h=>`<option value="${esc(h.id)}">${esc(h.name)}</option>`).join('');$('f-hab').value=hab(fh)?fh:'';
+ let wf=0;for(let k=monday(t);k<=t;k=add(k,1))wf+=D(k).foc||0;$('f-tot').textContent=`Aujourd’hui : ${D(t).foc||0} min. Cette semaine : ${wf} min. Les minutes rapportent jusqu’à 120 m par jour.`;
+ // contrats
+ $('cons').innerHTML=S.contracts.slice().sort((x,y)=>y.at-x.at).map(c=>{const r=contract(c);return `<div class="box"${r.st==='tenu'?' style="background:#0f6b62"':''}><div class="row"><h3 style="overflow-wrap:anywhere">${esc(r.h?.name||c.name)}</h3><strong class="push st">${{cours:'En cours',tenu:'Tenu',rompu:'Rompu'}[r.st]}</strong></div>${bar(r.held/r.total*100)}<p>${r.held} sur ${pl(r.total,'jour')} prévus. ${r.st==='cours'?`Fin le ${long(r.end)}. `:''}${r.miss?pl(r.miss,'raté')+', ':''}${pl(r.max,'raté')} toléré${r.max>1?'s':''}.</p>${c.win&&r.st!=='rompu'?`<p>Si je tiens : ${esc(c.win)}</p>`:''}${c.lose&&r.st!=='tenu'?`<p>${r.st==='rompu'?'À honorer':'Si je lâche'} : ${esc(c.lose)}</p>`:''}<button class="no" id="kx-${esc(c.id)}" data-kx="${esc(c.id)}" style="padding-left:0">${r.st==='cours'?'Abandonner':'Retirer'}</button></div>`}).join('')||'<div class="box"><h3>Aucun contrat signé</h3><p>Commence par 7 jours sur ton habitude la plus importante. Un engagement écrit est plus dur à lâcher.</p></div>';
+ // progrès
+ const rk=RANK.filter(r=>(T.score??0)>=r[0]).pop();
+ $('score').innerHTML=`<div class="big">${T.score??'–'}</div><div><h3>Score de discipline : ${T.score===null?'à venir':rk[1]}</h3><p>${T.score===null?'Il se calcule sur 14 jours, dès ta première habitude cochée.':rk[2]}</p><p>Part de ce que tu avais prévu et réellement fait, sur 14 jours, pondérée par la difficulté.</p></div>`;
+ $('stats').innerHTML=[[pl(T.run,'jour'),'Série en cours'],[pl(T.best,'jour'),'Meilleure série'],[T.jok+' sur 2','Jokers : ils sauvent ta série un jour raté'],[nf(T.checks),'Habitudes cochées'],[nf(T.full),'Journées complètes'],[Math.floor(T.foc/60)+' h '+String(T.foc%60).padStart(2,'0'),'De concentration']].map(x=>`<div class="box"><div class="big">${x[0]}</div><p>${x[1]}</p></div>`).join('');
+ $('rates').innerHTML=live().map(h=>{let n=0,c=0;for(let i=0;i<30;i++){const k=add(t,-i);if(due(h,k)&&(i||isDone(h,k))){n++;c+=isDone(h,k)}}const r=n?Math.round(c/n*100):0;return hb(h.name,n?r+' %':'à venir',r)}).join('')||'<p class="soft">Ajoute une habitude pour voir ta régularité.</p>';
+ const dd=J.map(()=>[0,0]);for(let i=1;i<57;i++){const k=add(t,-i);for(const h of S.habits)if(due(h,k)){dd[dow(k)][0]++;if(isDone(h,k))dd[dow(k)][1]++}}
+ const dr=dd.map(([n,c])=>n?Math.round(c/n*100):null),kn=dr.filter(x=>x!==null),mi=Math.min(...kn);
+ $('dows').innerHTML=dr.map((r,i)=>hb(J[i],r===null?'–':r+' %',r||0)).join('');$('weak').textContent=kn.length>4&&mi<100?`Ton jour le plus fragile : ${JL[dr.indexOf(mi)]}. Prévois plus léger, ou commence plus tôt.`:'';
+ const rs=Object.keys(S.days).filter(k=>D(k).rev).sort().reverse(),bc={};rs.forEach(k=>{const x=D(k).rev.block;if(x&&x!=='Rien')bc[x]=(bc[x]||0)+1});const be=Object.entries(bc).sort((x,y)=>y[1]-x[1]);
+ $('blocks').innerHTML=be.map(([n,c])=>hb(n,pl(c,'fois').replace('foiss','fois'),c/be[0][1]*100)).join('')||'<p class="soft">Fais quelques bilans du soir : ton obstacle principal apparaîtra ici.</p>';
+ $('journal').innerHTML=rs.slice(0,7).map(k=>{const r=D(k).rev;return `<div style="overflow-wrap:anywhere"><strong>${long(k)}</strong><p>${esc(r.win||'Pas de victoire notée')}</p>${r.block?`<p class="soft">Frein : ${esc(r.block)}${r.plan?'. Parade : '+esc(r.plan):''}</p>`:''}</div>`}).join('')||'<p class="soft">Tes bilans du soir s’afficheront ici.</p>';
+ let H='';for(let k=add(monday(t),-77),i=0;i<84;i++,k=add(k,1)){const n=S.habits.filter(h=>due(h,k)).length,c=vals(k).length,r=c?Math.max(.25,Math.min(1,c/(n||1))):0;H+=`<i style="${k>t?'visibility:hidden':r?`background:color-mix(in srgb,var(--sun) ${r*100}%,#0d4350)`:''}"></i>`}
+ $('heat').innerHTML=H;$('tone-'+(S.settings.tone==='doux'?'doux':'direct')).checked=true;$('s-sound').checked=S.settings.sound!==false;
+ // trésors
+ $('rews').innerHTML=S.rewards.slice().sort((x,y)=>x.alt-y.alt).map(r=>{const can=T.alt>=r.alt;return `<div class="box"><div class="row"><strong style="overflow-wrap:anywhere">${esc(r.name)}</strong><span class="push">${nf(r.alt)} m</span></div>${bar(T.alt/r.alt*100)}<div class="row">${r.got?'<span class="soft">Savourée</span>':can?`<button class="go" id="g-${esc(r.id)}" data-got="${esc(r.id)}">J’en profite</button>`:`<span class="soft">Encore ${nf(r.alt-T.alt)} m</span>`}<button class="no push" id="x-${esc(r.id)}" data-xr="${esc(r.id)}" aria-label="Supprimer ${esc(r.name)}">Supprimer</button></div></div>`}).join('')||'<div class="box"><p>Aucune récompense pour l’instant. Commence par une petite, vers 200 m.</p></div>';
+ const B=[['Premier pas','Cocher une habitude',T.checks>0],['Étincelle','3 jours de suite',T.best>2],['Semaine de feu','7 jours de suite',T.best>6],['Mois d’acier','30 jours de suite',T.best>29],['Cent jours','100 jours de suite',T.best>99],['Sac bouclé','Une journée complète',T.full>0],['Grand chelem','10 journées complètes',T.full>9],['Cinquante','50 habitudes cochées',T.checks>49],['Centurion','100 habitudes cochées',T.checks>99],['Demi-millier','500 habitudes cochées',T.checks>499],['Défi relevé','Réussir un défi',T.quests>0],['Parole tenue','Tenir un contrat',T.kept>0],['Parole d’or','Tenir 5 contrats',T.kept>4],['Bulle','1 h de concentration',T.foc>59],['Moine','25 h de concentration',T.foc>1499],['Lucide','7 bilans du soir',T.revs>6],['Mission accomplie','25 missions faites',T.topOk>24],['Tueur de boss','Vaincre un boss',T.boss>0],['Légende','Vaincre 10 boss',T.boss>9],['Chasseur de coffres','Ouvrir 7 coffres',T.chest>6],['Sang-froid','Repousser 10 tentations',T.urges>9],['Collectionneur','5 équipements',own().length>4],['Retour en piste','Reprendre après une pause',T.comeback],['Mille mètres','Atteindre 1 000 m',T.alt>=1000],['Haute altitude','Atteindre 5 000 m',T.alt>=5000]];
+ $('bcount').textContent=B.filter(b=>b[2]).length+' sur '+B.length;$('badges').innerHTML=B.map(([n,d,o],i)=>`<div class="bd${o?'':' off'}"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 3 57 17v30L32 61 7 47V17Z" fill="${['#ffd447','#ff7657','#5fd0c0'][i%3]}"/><path d="M14 44 27 24l7 9 5-6 11 17Z" fill="#06242c"/><path d="m27 24-5 8 5-2 4 1Z" fill="#fff"/></svg><strong>${n}</strong>${d}${o?'':'<br>À débloquer'}</div>`).join('');
+ render3();
+ if(foc&&document.activeElement===document.body)$(foc)?.focus({preventScroll:true});
+}
+
+// ---- icônes, domaines, quêtes du jour, boss, boutique ----
+const IC={jour:'M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8',focus:'M12 6a7.5 7.5 0 1 0 0 15 7.5 7.5 0 0 0 0-15M12 10v4l2.5 1.5M9.5 2.5h5',disc:'M12 3l8 3v6c0 5-3.5 8-8 9.500C7.500 20 4 17 4 12V6ZM8.500 12l2.500 2.500 4.500-5',aventure:'M2.500 20 9.500 7l4 7 2-3 6 9ZM9.500 7V2.500l4 1.500-4 1.500',progres:'M4 20V11M10 20V4M16 20v-7M21 20H3',corps:'M6.500 7v10M3.500 9.500v5M17.500 7v10M20.500 9.500v5M6.500 12h11',esprit:'M12 6.500C10 5 7 4.500 3.500 5v13c3.500-.5 6.500 0 8.500 1.500 2-1.500 5-2 8.500-1.500V5C17 4.500 14 5 12 6.500v13',travail:'M5 5h14v10H5ZM2.500 19h19',foyer:'M4 11l8-7 8 7v9h-5.500v-6h-5v6H4Z',lien:'M8.500 11a3.300 3.300 0 1 0 0-6.600 3.300 3.300 0 0 0 0 6.600M2.500 20c0-4 2.500-6 6-6s6 2 6 6M16 5a3.300 3.300 0 0 1 0 6M17.500 14.500c2.500.7 4 2.500 4 5.500',autre:'M12 3.500l2.600 5.400 5.900.8-4.300 4.100 1 5.900-5.200-2.800-5.200 2.800 1-5.900L3.500 9.700l5.900-.8Z',gem:'M7 4h10l4 6-9 11L3 10ZM3 10h18M9.500 10 12 21l2.500-11'};
+const ico=n=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[n]||IC.autre}"/></svg>`;
+const CAT=[['corps','Corps','#ff9a7f'],['esprit','Esprit','#7fe6d6'],['travail','Travail','#ffd447'],['foyer','Foyer','#9ed0ff'],['lien','Liens','#ffb3d1'],['autre','Autre','#b4d6d8']];
+const catOf=h=>CAT.find(c=>c[0]===h?.cat)||CAT[5];
+const NAV=[['jour','Jour'],['focus','Focus'],['disc','Discipline'],['aventure','Aventure'],['progres','Progrès']];
+$('nav').innerHTML=NAV.map(([i,n])=>`<a href="#${i}">${ico(i)}<span>${n}</span></a>`).join('');
+const dayM=k=>vals(k).reduce((a,b)=>a+b,0)+(D(k).full?FULL:0)+tops(k).filter(x=>x.ok).length*TOP+Math.min(D(k).foc||0,120)+(D(k).rev?REV:0);
+const DQ=[['Prêter serment',d=>d.pledge],['Cocher une habitude avant 10 h',d=>Object.entries(d.at||{}).some(([i,h])=>h<'10:00'&&d.done?.[i]>0)],['25 minutes de concentration',d=>d.foc>=25],['Terminer une mission',(d,k)=>tops(k).some(x=>x.ok)],['Faire ton bilan du soir',d=>!!d.rev],['Cocher 3 habitudes',(d,k)=>vals(k).length>2],['Gagner 60 m dans la journée',(d,k)=>dayM(k)>=60],['Réussir une journée complète',d=>d.full]];
+const dayQ=k=>{const n=Math.round(dt(k).getTime()/864e5);return[0,2,5].map(o=>{const q=DQ[(n*3+o)%8];return{t:q[0],ok:!!q[1](D(k),k)}})};
+// ---- boss : dessins ----
+const BD=`<defs><radialGradient id="bg-g"><stop offset="0" stop-color="#ff2a1a" stop-opacity=".95"/><stop offset=".35" stop-color="#ff2a1a" stop-opacity=".4"/><stop offset="1" stop-color="#ff2a1a" stop-opacity="0"/></radialGradient><radialGradient id="bg-m"><stop offset="0" stop-color="#050104"/><stop offset=".6" stop-color="#3d0410"/><stop offset="1" stop-color="#8f1220"/></radialGradient><linearGradient id="bg-b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a1a33"/><stop offset=".5" stop-color="#1a0a19"/><stop offset="1" stop-color="#070308"/></linearGradient><radialGradient id="bg-e" cx=".42" cy=".36"><stop offset="0" stop-color="#fff3d6"/><stop offset=".6" stop-color="#d9b98e"/><stop offset="1" stop-color="#6b2a25"/></radialGradient><linearGradient id="bg-p" x1="0" y1="0" x2="1" y2=".5"><stop offset="0" stop-color="#8d8378"/><stop offset=".45" stop-color="#e9dfcf"/><stop offset="1" stop-color="#6d625c"/></linearGradient><linearGradient id="bg-t" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4e6c6"/><stop offset="1" stop-color="#9c7f5c"/></linearGradient></defs>`;
+const wob=i=>Math.sin(i*12.9898)*43758.5453%1; // pseudo-hasard stable
+const red=(x,y,r,t=0)=>`<circle class="glow" cx="${x}" cy="${y}" r="${r*4}" fill="url(#bg-g)"/><g transform="rotate(${t} ${x} ${y})"><path d="M${x-r*1.5} ${y}q${r*1.5} ${-r*1.7} ${r*3} 0q${-r*1.5} ${r*1.300} ${-r*3} 0Z" fill="#ff3b22"/><ellipse cx="${x}" cy="${y}" rx="${r*.24}" ry="${r*.8}" fill="#160204"/><circle cx="${x-r*.5}" cy="${y-r*.35}" r="${r*.16}" fill="#ffe3c0"/></g>`;
+const ring=(cx,cy,rx,ry,n,h,s)=>{let o='';for(let i=0;i<n;i++){const a=i/n*6.2832,b=(i+.92)/n*6.2832,m=(a+b)/2,l=1-h*(.65+.5*Math.abs(wob(i+s)));o+=`M${(cx+Math.cos(a)*rx).toFixed(1)} ${(cy+Math.sin(a)*ry).toFixed(1)}L${(cx+Math.cos(m)*rx*l).toFixed(1)} ${(cy+Math.sin(m)*ry*l).toFixed(1)}L${(cx+Math.cos(b)*rx).toFixed(1)} ${(cy+Math.sin(b)*ry).toFixed(1)}Z`}return `<path d="${o}" fill="url(#bg-t)" stroke="#2a0a0c" stroke-width="1"/>`};
+// tentacule effilé le long d'une courbe
+const tent=(x,y,cx,cy,ex,ey,w,f='#160a18')=>{const L=[],R=[];for(let i=0;i<=16;i++){const t=i/16,u=1-t,px=u*u*x+2*u*t*cx+t*t*ex,py=u*u*y+2*u*t*cy+t*t*ey,dx=2*u*(cx-x)+2*t*(ex-cx),dy=2*u*(cy-y)+2*t*(ey-cy),d=Math.hypot(dx,dy)||1,k=w*(1-t)*(1+.12*Math.sin(i*2.2));L.push([px-dy/d*k,py+dx/d*k]);R.unshift([px+dy/d*k,py-dx/d*k])}return `<path d="M${[...L,...R].map(p=>p.map(v=>v.toFixed(1)).join(' ')).join('L')}Z" fill="${f}" stroke="#5a2440" stroke-width="1.500"/>`};
+const hand=(x,y,s,f='#c9bba6')=>`<g transform="translate(${x} ${y}) scale(${s} ${Math.abs(s)})"><path d="M-70 60Q-40 20 -8 4L6 22Q-24 44 -44 92Z" fill="${f}"/>${[[4,2,40,-34,78,2],[8,8,56,-12,96,34],[8,16,54,14,88,66],[4,22,36,36,60,88],[-6,2,2,-34,34,-44]].map(a=>tent(...a,7,f)).join('')}</g>`;
+const crack=d=>`<path d="${d}" fill="none" stroke="#1b0d10" stroke-width="3" stroke-linejoin="bevel"/>`;
+const drip=(x,y,l)=>`<path d="M${x-4} ${y}q2 ${l*.6} 3 ${l}q1 5 3 0q0 ${-l*.5} 3 ${-l}Z" fill="#8f1220"/>`;
+const BOSS=[
+['La Flemme, dévoreuse de demains','Chaque « je le ferai demain » la nourrit. Elle a tout son temps. Pas toi.',['Demain. Toujours demain.','Repose-toi. Je m’occupe du reste de ta vie.','Tu bouges encore ?'],
+ [[60,300,-10,220,30,110,26],[340,300,410,210,366,96,26],[100,330,20,350,8,250,22],[300,330,380,350,394,250,22]].map(a=>tent(...a)).join('')
+ +`<path d="M36 356C10 250 40 150 96 96 128 40 170 60 200 44 236 26 282 48 310 100 364 156 388 250 364 356Z" fill="url(#bg-b)" stroke="#6a2b48" stroke-width="2"/>`
+ +`<ellipse cx="200" cy="232" rx="142" ry="104" fill="#5c0e1c"/><ellipse cx="200" cy="232" rx="134" ry="97" fill="url(#bg-m)"/>`+ring(200,232,134,97,30,.36,1)+ring(200,236,84,60,22,.42,9)
+ +drip(130,316,26)+drip(214,330,22)+drip(262,318,30)
+ +red(150,104,15,14)+red(252,104,15,-14)+red(200,78,10)+red(108,142,7,30)+red(296,142,7,-30)+red(182,120,5)+red(222,122,6)],
+['Le Scroll, œil sans fond','Il ne cligne jamais. Plus tu le regardes, moins il reste de toi.',['Encore une. Juste une.','Regarde-moi.','Où sont passées tes trois dernières heures ?'],
+ Array.from({length:12},(_,i)=>{const a=i/12*6.2832+.2,r=176+22*wob(i),c=a+.5*(i%2?1:-1),ex=200+Math.cos(a)*r*1.08,ey=180+Math.sin(a)*r*.95;return tent(200+Math.cos(a)*90,180+Math.sin(a)*90,200+Math.cos(c)*165,180+Math.sin(c)*150,ex,ey,22)+(i%3?'':red(200+Math.cos(a)*150,180+Math.sin(a)*138,7,a*57))}).join('')
+ +`<path d="M52 180Q200 6 348 180Q200 354 52 180Z" fill="#12060f" stroke="#7a2440" stroke-width="3"/>`+ring(200,180,150,122,34,.13,4).replace('url(#bg-t)','#0b0409')
+ +`<circle cx="200" cy="180" r="98" fill="url(#bg-e)"/><g fill="none" stroke="#b3201f" stroke-width="2.500" stroke-linecap="round">${Array.from({length:18},(_,i)=>{const a=i/18*6.2832,b=a+.16*wob(i),c=a-.2*wob(i+3);return `<path d="M${200+Math.cos(a)*97} ${180+Math.sin(a)*97}Q${200+Math.cos(b)*78} ${180+Math.sin(b)*78} ${200+Math.cos(c)*62} ${180+Math.sin(c)*62}"/>`}).join('')}</g>`
+ +`<circle class="glow" cx="200" cy="180" r="100" fill="url(#bg-g)"/><circle cx="200" cy="180" r="52" fill="#a3120f"/><circle cx="200" cy="180" r="52" fill="none" stroke="#2a0406" stroke-width="7"/><g stroke="#ff6a2a" stroke-width="2.500">${Array.from({length:28},(_,i)=>{const a=i/28*6.2832;return `<path d="M${200+Math.cos(a)*22} ${180+Math.sin(a)*22}L${200+Math.cos(a)*46} ${180+Math.sin(a)*46}"/>`}).join('')}</g><path d="M200 126Q222 180 200 234Q178 180 200 126Z" fill="#050103"/><ellipse cx="172" cy="146" rx="13" ry="8" fill="#fff" opacity=".85" transform="rotate(-35 172 146)"/>`+drip(140,250,44)+drip(256,254,36)],
+['L’Excuse aux mille voix','Elle parle avec ta voix. Elle a toujours une bonne raison.',['Tu es fatigué. Tu le mérites.','Personne ne le saura.','Ce n’était pas le bon jour, de toute façon.'],
+ [[92,120,.5,-16],[308,116,.52,14],[60,226,.4,-26],[342,226,.4,24]].map(([x,y,s,r])=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})" opacity=".6"><path d="M0-100C62-100 78-40 66 20 54 80 22 118 0 118S-54 80-66 20C-78-40-62-100 0-100Z" fill="#7d736b"/><ellipse cx="-28" cy="-18" rx="19" ry="25" fill="#0a0406"/><ellipse cx="28" cy="-18" rx="19" ry="25" fill="#0a0406"/><ellipse cy="66" rx="20" ry="36" fill="#0a0406"/></g>`).join('')
+ +`<path d="M60 360Q90 230 130 200H270Q310 230 340 360Z" fill="#0b0509"/><path d="M200 22C286 22 306 104 290 190 276 268 236 326 200 326S124 268 110 190C94 104 114 22 200 22Z" fill="url(#bg-p)" stroke="#2b1a1c" stroke-width="3"/>`
+ +`<path d="M122 128Q152 92 186 142Q176 184 146 178Q122 164 122 128ZM278 128Q248 92 214 142Q224 184 254 178Q278 164 278 128Z" fill="#0a0305"/>`+red(155,146,8,14)+red(245,146,8,-14)
+ +`<path d="M192 184L200 164 208 184 204 200H196Z" fill="#1c0e10"/><path d="M112 204Q200 262 288 204Q272 306 200 312Q128 306 112 204Z" fill="#23040a"/>`
+ +`<path d="${Array.from({length:15},(_,i)=>{const x=118+i*11,y=207+38*Math.sin((i+.5)/15*3.1416)*.78,h=20+9*Math.abs(wob(i));return `M${x} ${y-2}L${x+6} ${y+h}L${x+11} ${y}Z`}).join('')}${Array.from({length:12},(_,i)=>{const x=136+i*11,y=262+46*Math.sin((i+.5)/12*3.1416);return `M${x} ${y}L${x+5} ${y-22-8*Math.abs(wob(i+5))}L${x+11} ${y}Z`}).join('')}" fill="url(#bg-t)" stroke="#2a0a0c"/>`
+ +crack('M206 22L196 52 212 70 200 96 210 112')+crack('M212 70L238 84 246 104')+crack('M288 190L268 184 262 196')+crack('M112 120L128 112 124 96')+`<g fill="#5c0e1c"><path d="M140 176q4 46 2 74q-5 8-7-1q3-40-2-74ZM258 176q-2 34 2 54q5 8 6-2q-4-28 0-54Z"/></g>`+hand(84,300,.8)+hand(316,300,-.8)],
+['Le Doute, roi creux','Il ne frappe jamais. Il attend que tu t’arrêtes tout seul.',['Tu vas abandonner. Comme d’habitude.','Pourquoi essayer encore ?','Je serai là quand tu tomberas.'],
+ `<g fill="none" stroke="#2c1a26" stroke-linecap="round">${[1,-1].map(s=>`<g transform="translate(200 0) scale(${s} 1)"><path d="M26 92Q70 70 84 10M58 66Q100 62 124 26M74 40Q60 22 62 4M100 52Q120 60 146 56" stroke-width="10"/><path d="M84 10L90-4M124 26L136 12M62 4L56-8M146 56L160 48" stroke-width="5"/></g>`).join('')}</g>`
+ +`<path d="M200 44C262 44 286 96 290 150 350 190 384 280 392 360H8C16 280 50 190 110 150 114 96 138 44 200 44Z" fill="url(#bg-b)" stroke="#5a2440" stroke-width="2"/>${[70,120,165,235,280,330].map((x,i)=>`<path d="M${200+(x-200)*.5} 190Q${200+(x-200)*.8} 270 ${x} 360" stroke="#0a040a" stroke-width="7" fill="none"/>`).join('')}`
+ +`<path d="M200 66C246 66 260 110 252 160 246 206 224 236 200 236S154 206 148 160C140 110 154 66 200 66Z" fill="#040103"/><path d="M200 82C232 82 242 112 236 146 234 164 226 170 224 186L216 224H184L176 186C174 170 166 164 164 146 158 112 168 82 200 82Z" fill="url(#bg-p)"/>`
+ +`<path d="M168 136Q180 116 195 142Q190 162 176 160Q166 154 168 136ZM232 136Q220 116 205 142Q210 162 224 160Q234 154 232 136Z" fill="#050103"/>`+red(182,144,7,12)+red(218,144,7,-12)+`<path d="M194 172L200 158 206 172Z" fill="#120608"/><path d="M178 184H222L216 226H184Z" fill="#120307"/><path d="${Array.from({length:7},(_,i)=>`M${179+i*6} 184l3 13 3-13ZM${185+i*4.500} 225l2-12 2.500 12Z`).join('')}" fill="url(#bg-t)"/>`
+ +crack('M210 82L204 98 214 108 210 120')+hand(74,262,1,'#a99c8c')+hand(326,262,-1,'#a99c8c')]];
+const bossOf=m=>{let hp=0,dmg=0;for(let i=0;i<7;i++){const k=add(m,i);if(k<=today())dmg+=dayM(k);for(const h of S.habits)if(due(h,k))hp+=h.xp}hp=Math.max(100,Math.round(hp*.09)*10);return{m,b:BOSS[Math.round(dt(m).getTime()/6048e5)%4],hp,dmg,win:dmg>=hp}};
+const bsvg=(b,c='')=>`<svg class="beast ${c}" viewBox="-20 -20 440 380" aria-hidden="true">${BD}${b[3]}</svg>`.replace(/bg-(?=[a-z])/g,'bg'+(++bsvg.n)+'-');bsvg.n=0;
+const SHOP=[['v1','veste','Veste menthe',30,'#5fd0c0'],['v2','veste','Veste nuit',60,'#5a4a86'],['v3','veste','Veste dorée',250,'#ffd447'],['c1','casque','Casque rouge',40,'#e5483a'],['c2','casque','Casque d’or',180,'#ffc21f'],['k1','cape','Cape de feu',150,'#e5483a'],['p1','animal','Renard',200,'#ff8a3c'],['p2','animal','Corbeau',300,'#2a2140'],['s1','ciel','Aube rose',100,['#4a2454','#b04a78','#ff9f8a','#ffe0a0']],['s2','ciel','Aurore boréale',350,['#0a1f3a','#0f6b62','#4fd8a0','#123a4a']]];
+const own=()=>S.settings.owned||[],eq=s=>{const i=S.settings.eq?.[s];return own().includes(i)&&SHOP.find(x=>x[0]===i)};
+const SKY={nuit:['#081c2e','#0d3550','#25566e','#4a6f86'],aube:['#143a56','#5a6d8e','#ff9f7a','#ffd98a'],jour:['#0d5568','#1f8a9c','#74cfd0','#ffe9b0'],soir:['#0a3f4d','#1c7180','#ff8a5f','#ffc45e']};
+function adventure(){let q=0,ch=0,bw=0,ur=0;const weeks=new Set();for(const k in S.days){if(k>today())continue;const n=dayQ(k).filter(x=>x.ok).length;q+=n;if(n===3)ch++;ur+=Math.min(D(k).urge||0,3);weeks.add(monday(k))}for(const m of weeks)if(bossOf(m).win)bw++;
+ const earned=Math.floor(T.alt/10)+q*5+ch*10+bw*50+(T.l-1)*20+ur*3,spent=SHOP.filter(x=>own().includes(x[0])).reduce((a,x)=>a+x[3],0);let urges=0;for(const k in S.days)urges+=D(k).urge||0;
+ Object.assign(T,{dq:q,chest:ch,boss:bw,urges,gems:Math.max(0,earned-spent)})}
+function hero(){const H=new Date().getHours(),s=eq('ciel'),base=H<6||H>21?'nuit':H<10?'aube':H<17?'jour':'soir',c=s?s[4]:SKY[base];c.forEach((x,i)=>$('sk'+i).setAttribute('stop-color',x));document.querySelector('header').style.background=c[0];$('sun').setAttribute('fill',!s&&base==='nuit'||s?.[0]==='s2'?'#f3efe0':'#ffd447');
+ $('hero-me').style.color=eq('veste')?.[4]||'#ff7657';$('hat').setAttribute('fill',eq('casque')?.[4]||'#fdf3e4');$('cape').style.display=eq('cape')?'':'none';$('p1').style.display=eq('animal')?.[0]==='p1'?'':'none';$('p2').style.display=eq('animal')?.[0]==='p2'?'':'none'}
+const PACK=[['Matin d’acier','Gagner la journée avant 9 h.',[['Lever dès le premier réveil',30,'matin','esprit'],['Boire un verre d’eau',10,'matin','corps'],['10 minutes sans téléphone',20,'matin','esprit']]],['Corps en marche','Bouger un peu, tous les jours.',[['Marcher 20 minutes',20,'jour','corps'],['10 minutes de renforcement',30,'jour','corps'],['5 minutes d’étirements',10,'soir','corps']]],['Montée en compétence','Apprendre pour de vrai.',[['45 min de pratique sans distraction',30,'jour','travail'],['Écrire une note sur ce que j’ai appris',20,'soir','esprit'],['Réviser la note de la veille',10,'matin','esprit']]],['Soirée propre','Préparer demain et couper.',[['Ranger 10 minutes',10,'soir','foyer'],['Préparer mes affaires de demain',10,'soir','foyer'],['Écran coupé avant 23 h 30',30,'soir','esprit']]],['Liens vivants','Ne pas s’isoler dans ses projets.',[['Prendre des nouvelles de quelqu’un',20,'jour','lien'],['Un repas sans écran',20,'soir','lien']]]];
+$('packs').innerHTML=PACK.map((p,i)=>`<div class="box"><h3>${p[0]}</h3><p class="soft">${p[1]}</p><ul>${p[2].map(h=>`<li>${h[0]}</li>`).join('')}</ul><button data-pack="${i}">Choisir ce programme</button></div>`).join('');
+const locked=k=>!!S.settings.strict&&(k<add(today(),-1)||k===add(today(),-1)&&new Date().getHours()>=12);
+const gem=n=>`+${n} cristaux`;
+function render3(){
+ const t=today();hero();
+ const du=S.habits.filter(h=>due(h,t)),c=du.filter(h=>isDone(h,t)).length;$('ring').style.setProperty('--p',(du.length?Math.min(100,c/(D(t).low?1:du.length)*100):0)+'%');$('ring-t').textContent=du.length?c+'/'+(D(t).low?1:du.length):'–';$('ring').setAttribute('aria-label',`${c} habitudes faites sur ${du.length}`);
+ $('oath').hidden=sel!==t||!live().length;$('oath').innerHTML=D(t).pledge?`<h3>Serment prêté</h3><p>${D(t).goal?`« ${esc(D(t).goal)} »`:'Tu t’es engagé pour aujourd’hui. Tiens parole.'}</p>`:`<h3>Serment du jour</h3><p>Aujourd’hui, je fais ${du.length>1?'mes '+du.length+' habitudes':'ce que j’ai prévu'}, même sans en avoir envie.</p><button class="go" data-oath="1">Je m’engage</button>`;if(!$('oath').hidden)$('oath').innerHTML+=D(t).low?'<p><strong>Journée minimum activée.</strong> Une seule habitude suffit pour sauver ta série.</p><button data-low="1">Revenir à la journée normale</button>':'<button data-low="1">Journée difficile : viser le minimum</button>';
+ const q=dayQ(sel),n=q.filter(x=>x.ok).length;$('dq').innerHTML=`<h3>Quêtes du jour</h3><p class="soft">5 cristaux chacune</p>${q.map(x=>`<div class="qd${x.ok?' ok':''}"><i>${x.ok?tick:''}</i><span>${x.t}</span><span>+5</span></div>`).join('')}<p class="soft">${n===3?`Coffre ouvert : ${gem(10)}`:`Les trois réussies ouvrent un coffre : ${gem(10)}`}</p>`;
+ const R=S.settings.rules||[];$('rules').innerHTML=R.map((r,i)=>`<li>${ico('disc')}<span>${esc(r)}</span><button class="mini" data-rx="${i}" aria-label="Retirer la règle ${esc(r)}">Retirer</button></li>`).join('');$('frule').hidden=R.length>4||!ready;$('s-strict').checked=!!S.settings.strict;$('s-strict').disabled=!ready;
+ const B=bossOf(monday(t)),left=Math.max(0,B.hp-B.dmg);const dang=Math.max(0,Math.min(1,(dow(t)+new Date().getHours()/24)/7-B.dmg/B.hp)),fz=B.win?'Vaincu. Un autre s’éveille lundi.':left/B.hp<.25?'Il saigne. Achève-le.':dang>.45?'Il se rapproche. Chaque mètre le repousse.':'Il t’observe.';
+ if($('boss').dataset.k!==B.m+B.win){$('boss').dataset.k=B.m+B.win;$('b-art').innerHTML=bsvg(B.b,B.win?'dead':'');$('x-art').innerHTML=bsvg(B.b);$('m-art').innerHTML=bsvg(B.b,B.win?'dead':'')}
+ $('b-info').innerHTML=`<p>${B.win?'Boss de la semaine':'Il s’échappe dimanche à minuit'}</p><h2>${B.b[0]}</h2><p>${B.b[1]}</p><div class="hp"><i style="width:${left/B.hp*100}%"></i></div><strong>${B.win?`Vaincu, ${gem(50)}`:`${nf(left)} points de vie sur ${nf(B.hp)}`}</strong><p>${fz}</p>${B.win?'':'<button data-face="1">L’affronter</button>'}`;
+ $('mini').hidden=!live().length;$('m-info').innerHTML=`<strong>${B.b[0].split(',')[0]}</strong><div class="hp"><i style="width:${left/B.hp*100}%"></i></div><small>${B.win?'Vaincu cette semaine':`${nf(left)} points de vie. ${fz}`}</small>`;
+ $('loom').style.transform=`translateY(${B.win||!live().length?260:150-dang*150}px)`;
+ if(ready&&!render3.x){render3.x=1;if(live().length&&!B.win&&S.settings.seen!==B.m&&!F)setTimeout(face,900)}
+ $('gems').innerHTML=ico('gem')+nf(T.gems)+'<span class="soft" style="font:600 14px Figtree,sans-serif">cristaux</span>';
+ $('shop').innerHTML=SHOP.map(([id,s,n,p,col])=>{const o=own().includes(id),e=S.settings.eq?.[s]===id;return `<div class="box${o&&e?' eq':''}"><div class="sw1" style="background:${Array.isArray(col)?`linear-gradient(${col.join(',')})`:col}"></div><strong>${n}</strong><small class="soft" style="margin-bottom:10px">${{veste:'Veste',casque:'Casque',cape:'Cape',animal:'Compagnon',ciel:'Ciel'}[s]}</small><button id="s-${id}" data-shop="${id}"${!o&&T.gems<p||!ready?' disabled style="opacity:.55"':o?'':' class="go"'}>${o?e?'Retirer':'Équiper':p+' cristaux'}</button></div>`}).join('');
+ const M=[];for(let i=29;i>=0;i--)M.push([add(t,-i),dayM(add(t,-i))]);const mx=Math.max(1,...M.map(x=>x[1])),bs=M.reduce((a,b)=>b[1]>a[1]?b:a);$('m30').innerHTML=M.map(x=>`<i class="${x[1]?'':'lo'}" style="height:${x[1]/mx*100}%" title="${long(x[0])} : ${x[1]} m"></i>`).join('');$('m30t').textContent=bs[1]?`Record : ${nf(bs[1])} m, ${long(bs[0])}.`:'Ton premier jour apparaîtra ici.';
+ const sum=(o,f)=>{let a=0;for(let i=0;i<=dow(t);i++)a+=f(add(monday(t),i-o));return a};$('cmp').innerHTML='<span></span><span class="soft">Avant</span><b>En cours</b>'+[['Mètres',dayM],['Habitudes cochées',k=>vals(k).length],['Minutes de concentration',k=>D(k).foc||0],['Journées complètes',k=>D(k).full?1:0],['Missions faites',k=>tops(k).filter(x=>x.ok).length]].map(([n,f])=>{const a=sum(7,f),b=sum(0,f);return `<span>${n}</span><span class="soft">${nf(a)}</span><b${b>=a&&b?' class="st"':''}>${nf(b)}</b>`}).join('');
+ const X={};for(const k in S.days)for(const i in D(k).done||{}){const v=D(k).done[i];if(v>0){const n=catOf(hab(i))[0];X[n]=(X[n]||0)+v}}
+ const lv=x=>1+Math.floor(Math.sqrt((x||0)/50)),L5=CAT.slice(0,5),fr=x=>1+Math.sqrt((x||0)/50),mm=Math.max(4,...L5.map(c=>fr(X[c[0]]))),P=(i,r)=>{const a=-Math.PI/2+i*Math.PI*2/5;return[150+Math.cos(a)*r,122+Math.sin(a)*r]},pg=f=>L5.map((c,i)=>P(i,f(c,i)).map(v=>v.toFixed(1)).join()).join(' ');
+ $('radar').innerHTML=[1,.66,.33].map(r=>`<polygon points="${pg(()=>85*r)}" fill="none" stroke="#13566a" stroke-width="2"/>`).join('')+`<polygon points="${pg(c=>85*fr(X[c[0]])/mm)}" fill="#ffd447" fill-opacity=".45" stroke="#ffd447" stroke-width="3" stroke-linejoin="round"/>`+L5.map((c,i)=>{const[x,y]=P(i,100);return `<text x="${x}" y="${y+4}" text-anchor="${Math.abs(x-150)<9?'middle':x>150?'start':'end'}">${c[1]} ${lv(X[c[0]])}</text>`}).join('');
+ $('rad-t').textContent=S.habits.some(h=>!h.archived&&!h.cat)?'Certaines habitudes n’ont pas de domaine : modifie-les pour les compter ici.':'Chaque habitude cochée fait monter son domaine.';
+}
+function growl(){if(S.settings.sound===false)return;try{ac??=new AudioContext();ac.resume();const n=ac.currentTime;[[46,0],[49,0],[92,.05]].forEach(([f,d])=>{const o=ac.createOscillator(),g=ac.createGain(),l=ac.createBiquadFilter();o.type='sawtooth';l.type='lowpass';l.frequency.value=230;o.frequency.setValueAtTime(f*1.5,n+d);o.frequency.exponentialRampToValueAtTime(f*.6,n+1.8);g.gain.setValueAtTime(.001,n+d);g.gain.linearRampToValueAtTime(.2,n+d+.25);g.gain.exponentialRampToValueAtTime(.001,n+1.9);o.connect(l).connect(g).connect(ac.destination);o.start(n+d);o.stop(n+2)})}catch{}}
+function face(){if(document.querySelector('dialog[open]'))return;const B=bossOf(monday(today()));if(B.win)return;$('x-say').textContent='« '+B.b[2][dow(today())%3]+' »';$('x-n').textContent=B.b[0];$('x-hp').textContent=`${nf(Math.max(0,B.hp-B.dmg))} points de vie. Fais seulement la prochaine chose.`;$('face').showModal();growl();navigator.vibrate?.([60,40,160]);if(S.settings.seen!==B.m)setS({seen:B.m})}
+$('x-go').onclick=()=>{$('face').close();sound(196,294,392);if(rem().length){skip=[];openGo()}else toast('Tout est fait aujourd’hui. Il a peur de toi.')};
+const LISTS=['habits','days','rewards','contracts','settings'];
+const dump=()=>JSON.stringify({app:'ascension',v:1,habits:S.habits,days:Object.values(S.days),rewards:S.rewards,contracts:S.contracts,settings:'tone' in S.settings?[{...S.settings,id:'main'}]:[]});
+$('x-copy').onclick=async()=>{if(!ready)return;const x=dump();try{await navigator.clipboard.writeText(x);toast('Données copiées')}catch{$('x-in').value=x;$('x-in').select();toast('Copie le texte affiché')}};
+$('x-imp').onclick=()=>{if(!ready)return;let d;try{d=JSON.parse($('x-in').value);if(d.app!=='ascension'||!LISTS.every(l=>Array.isArray(d[l])&&d[l].every(x=>x&&typeof x==='object'&&/^[\w-]{1,60}$/.test(x.id))))throw 0;if(!d.habits.every(h=>typeof h.name==='string'&&Array.isArray(h.days)&&h.xp>0&&/^\d{4}-\d\d-\d\d$/.test(h.created))||!d.days.every(x=>/^\d{4}-\d\d-\d\d$/.test(x.id)))throw 0}catch{return toast('Ce texte n’est pas une sauvegarde Ascension')}
+ party('Importer',pl(d.habits.length,'habitude'),`Et ${pl(d.days.length,'jour')} d’historique. Les éléments identiques seront remplacés.`,'Importer',async()=>{for(const l of LISTS)for(const x of d[l])await save(l,x.id,r=>r.set(strip(x)));$('x-in').value='';toast('Données importées')})};
+let uT;function openUrge(){const w=live().filter(h=>h.why).map(h=>h.why),R=S.settings.rules||[];$('u-why').innerHTML=(R.length?R:w).slice(0,3).map(x=>`<p><strong>${esc(x)}</strong></p>`).join('')||'<p>Tu as commencé pour une bonne raison.</p>';const end=Date.now()+9e4;clearInterval(uT);const f=()=>{const l=Math.max(0,Math.ceil((end-Date.now())/1000));$('air').textContent=l;if(!l){clearInterval(uT);$('u-b').textContent='C’est passé. Maintenant, décide.'}};$('u-b').textContent='Inspire quand le cercle grandit';f();uT=setInterval(f,250);$('urge').showModal()}
+$('urge').onclose=()=>clearInterval(uT);
+$('u-ok').onclick=()=>{$('urge').close();if(!ready)return;const t=today();patch(t,{urge:(D(t).urge||0)+1});sound(523,784);toast('Tentation repoussée, '+gem(3))};
+$('u-ko').onclick=()=>{$('urge').close();party('Ça arrive','On repart','Un écart n’efface rien. Reprends avec la prochaine habitude, et note le déclencheur dans ton bilan ce soir.')};
+$('frule').onsubmit=e=>{e.preventDefault();const v=$('rule-in').value.trim();if(!v||!ready)return;setS({rules:[...(S.settings.rules||[]),v].slice(0,5)});$('rule-in').value=''};
+$('s-strict').onchange=e=>ready&&setS({strict:e.target.checked});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.urge)openUrge();else if(d.face)face();else if(d.go)$(d.go).scrollIntoView({behavior:'smooth'});
+ else if(!ready)return;
+ else if(d.low){patch(today(),{low:!D(today()).low})}
+ else if(d.oath){patch(today(),{pledge:true});sound(392,523,659);toast('Serment prêté. Tiens parole.')}
+ else if(d.rx)setS({rules:S.settings.rules.filter((_,i)=>i!=d.rx)});
+ else if(d.shop){const x=SHOP.find(s=>s[0]===d.shop),o=own().includes(x[0]),on=S.settings.eq?.[x[1]]===x[0];if(!o&&T.gems<x[3])return;setS({...(o?{}:{owned:[...own(),x[0]]}),eq:{...S.settings.eq,[x[1]]:o&&on?'':x[0]}});if(!o){sound(659,784,988);confetti();toast(x[2]+' : c’est à toi')}}
+ else if(d.pack){const p=PACK[d.pack],n=live().length;party('Programme',p[0],(n>3?`Tu as déjà ${n} habitudes : en ajouter ${p[2].length} rend l’ensemble plus dur à tenir. `:'')+p[2].map(h=>h[0]).join(', ')+'.',`Ajouter ces ${p[2].length} habitudes`,()=>{p[2].forEach(([name,xp,moment,cat])=>addHabit({name,xp,moment,cat}));toast('Programme ajouté')})}});
+
+let tt;function toast(m,undo){const e=$('toast'),b=e.lastElementChild;e.firstElementChild.textContent=m;b.hidden=!undo;b.onclick=()=>{undo?.();e.classList.remove('up')};e.classList.add('up');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('up'),undo?6000:2200)}
+function party(a,b,c,act,fn){$('p-top').textContent=a;$('p-big').textContent=b;$('p-txt').textContent=c;$('p-act').hidden=!act;$('p-act').textContent=act||'';$('p-act').onclick=()=>{$('party').close();fn?.()};if(!$('party').open)$('party').showModal()}
+let ac;function sound(...n){if(S.settings.sound===false)return;try{ac??=new AudioContext();ac.resume();n.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+i*.11;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.16,s);g.gain.exponentialRampToValueAtTime(.001,s+.28);o.connect(g).connect(ac.destination);o.start(s);o.stop(s+.3)})}catch{}}
+function confetti(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;for(let i=0;i<60;i++){const e=document.createElement('i');e.className='cf';e.style.cssText=`left:${Math.random()*100}vw;background:${['#ffd447','#ff7657','#f3fbf8','#5fd0c0'][i%4]};--x:${Math.random()*160-80}px;animation-delay:${Math.random()*.6}s`;document.body.append(e);setTimeout(()=>e.remove(),3200)}}
+const Q={};function save(list,id,fn){const k=list+id;return Q[k]=(Q[k]||Promise.resolve()).then(()=>fn(col(list).doc(id))).catch(async e=>{if(e?.code==='unavailable'){await new Promise(r=>setTimeout(r,600+Math.random()*600));try{return await fn(col(list).doc(id))}catch{}}
+ toast(e?.code==='invalid_argument'?'Tu n’as pas le droit d’enregistrer ici':'Pas enregistré, réessaie')})}
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6),strip=({id,...r})=>r;
+function patch(k,p){const ex=!!S.days[k],d=D(k);S.days[k]={...d,...p,done:{...d.done,...p.done},cnt:{...d.cnt,...p.cnt},at:{...d.at,...p.at}};render();save('days',k,r=>ex?r.update(p):r.set({done:{},full:false,...p}))}
+function gain(fn,msg){const a=T.alt,l=T.l,bo=T.boss,ch=T.chest;fn();const g=T.alt-a;if(g>0){if(T.boss>bo){sound(392,523,659,784,1047);confetti();party('Boss vaincu',bossOf(monday(sel)).b[0],'Tu gagnes 50 cristaux. Va voir l’équipement dans Aventure.')}else if(T.chest>ch&&T.l===l){sound(784,988,1175);confetti();party('Coffre ouvert','+10 cristaux','Les trois quêtes du jour sont réussies.')}else if(T.l>l){sound(523,659,784,1047);confetti();party('Nouveau camp atteint',campName(T.l),'Tu es à '+nf(T.alt)+' m. Prochain camp à '+nf(floor(T.l+1))+' m.')}else toast((msg||'')+'+'+nf(g)+' m')}}
+function setCnt(id,n,k=sel){
+ if(!ready)return;if(locked(k))return toast('Mode strict : cette journée est close');const h=hab(id),was=!!D(k).full,on0=isDone(h,k),on=n>=goal(h),done={...D(k).done,[id]:on?(on0?D(k).done[id]:h.xp):0},d=S.habits.filter(x=>due(x,k)),full=d.length>0&&d.every(x=>done[x.id]>0);
+ gain(()=>patch(k,{done:{[id]:done[id]},cnt:{[id]:Math.max(0,n)},full,...(on&&!on0&&k===today()?{at:{[id]:new Date().toTimeString().slice(0,5)}}:{})}),full&&!was?'Journée complète ! ':'');
+ if(on&&!on0){navigator.vibrate?.(25);if(full&&!was){confetti();sound(523,659,784)}else sound(660,880)}else if(n>0&&!on)sound(520);
+}
+function toggle(id){const h=hab(id),c=cnt(h,sel);setCnt(id,isDone(h,sel)?0:c+1)}
+function addHabit(o){save('habits',uid(),r=>r.set({why:'',cue:'',moment:'',goal:1,unit:'',kind:'faire',cat:'autre',days:[0,1,2,3,4,5,6],archived:'',...o,created:today(),at:Date.now()}))}
+const opts=(id,n,a,ty='radio')=>$(id).innerHTML=a.map(([v,t])=>`<label><input type="${ty}" name="${n}" id="${n}-${v}" value="${v}"><span>${t}</span></label>`).join('');
+opts('h-xp','xp',[[10,'Facile<br>+10 m'],[20,'Moyenne<br>+20 m'],[30,'Corsée<br>+30 m']]);opts('h-days','day',J.map((j,i)=>[i,j]),'checkbox');opts('h-kind','kind',[['faire','À faire'],['eviter','À éviter']]);opts('h-cat','cat',CAT.map(c=>[c[0],c[1]]));opts('h-mom','mom',MOM.map(m=>[m[0]||'x',m[1]]));
+opts('f-min','min',[[2,'2'],[10,'10'],[25,'25'],[50,'50'],[90,'90']].map(x=>[x[0],x[1]+' min']));$('min-25').checked=true;opts('k-n','kn',[[7,'7 jours'],[21,'21 jours'],[30,'30 jours'],[66,'66 jours']]);opts('b-block','blk',BLK.map((b,i)=>[i,b]));opts('s-tone','tone',[['direct','Direct'],['doux','Bienveillant']]);
+const val=n=>document.querySelector(`[name=${n}]:checked`)?.value;
+const formVal=()=>({name:$('h-name').value,why:$('h-why').value,cue:$('h-cue').value,unit:$('h-unit').value,goal:Math.max(1,+$('h-goal').value||1),kind:val('kind'),cat:val('cat')||'autre',moment:val('mom')==='x'?'':val('mom'),xp:+val('xp'),days:J.map((_,i)=>i).filter(i=>$('day-'+i).checked)});
+function openHabit(id,draft){editing=id||null;const h=draft||hab(id)||{name:'',xp:20,days:[0,1,2,3,4,5,6]};
+ $('dht').textContent=id?'Modifier l’habitude':'Nouvelle habitude';for(const x of['name','why','cue','unit'])$('h-'+x).value=h[x]||'';$('h-goal').value=h.goal||1;$('kind-'+(h.kind||'faire')).checked=$('cat-'+(h.cat||'autre')).checked=$('mom-'+(h.moment||'x')).checked=$('xp-'+h.xp).checked=true;J.forEach((_,i)=>$('day-'+i).checked=h.days.includes(i));$('h-del').hidden=!id;$('h-err').hidden=true;if(!$('dh').open)$('dh').showModal()}
+$('fh').onsubmit=e=>{e.preventDefault();const v=formVal();for(const x of['name','why','cue','unit'])v[x]=v[x].trim();if(!v.name)return $('h-name').focus();if(!v.days.length)return void($('h-err').hidden=false);
+ if(editing){const id=editing;save('habits',id,r=>r.update(v))}else addHabit(v);$('dh').close()};
+$('h-del').onclick=()=>{const id=editing;save('habits',id,r=>r.update({archived:today()}));$('dh').close();toast('Habitude supprimée',()=>save('habits',id,r=>r.update({archived:''})))};
+$('add').onclick=()=>openHabit();
+$('addr').onclick=()=>{$('r-name').value='';$('r-alt').value=Math.ceil((T.alt+200)/100)*100;$('dr').showModal()};
+$('fr').onsubmit=e=>{e.preventDefault();const name=$('r-name').value.trim(),alt=+$('r-alt').value;if(!name)return;save('rewards',uid(),r=>r.set({name,alt,got:false}));$('dr').close()};
+$('addc').onclick=()=>{if(!live().length)return toast('Ajoute d’abord une habitude');$('k-hab').innerHTML=live().map(h=>`<option value="${esc(h.id)}">${esc(h.name)}</option>`).join('');$('k-win').value=$('k-lose').value='';$('kn-7').checked=true;$('dc').showModal()};
+$('fc').onsubmit=e=>{e.preventDefault();const hid=$('k-hab').value,o={hid,name:hab(hid).name,n:+val('kn'),win:$('k-win').value.trim(),lose:$('k-lose').value.trim(),start:today(),at:Date.now()};save('contracts',uid(),r=>r.set(o));$('dc').close();sound(392,523);party('Contrat signé',pl(o.n,'jour'),`« ${o.name} ». Ça commence aujourd’hui.`)};
+$('ftop').onsubmit=e=>{e.preventDefault();const t=$('top-in').value.trim();if(!t||!ready)return;patch(sel,{top:[...tops(sel),{t,ok:false}].slice(0,3)});$('top-in').value=''};
+let bday;function openBilan(k){bday=k;const r=D(k).rev||{};$('b-win').value=r.win||'';$('b-plan').value=r.plan||'';$('b-next').value='';BLK.forEach((b,i)=>$('blk-'+i).checked=r.block===b);$('b-next').parentElement.hidden=k!==today();$('db').showModal()}
+$('fb').onsubmit=e=>{e.preventDefault();const k=bday,n=$('b-next').value.trim(),m=add(k,1),rev={win:$('b-win').value.trim(),plan:$('b-plan').value.trim(),block:BLK[val('blk')]||''};$('db').close();gain(()=>patch(k,{rev}),'Journée close. ');if(n&&k===today()&&tops(m).length<3)patch(m,{top:[...tops(m),{t:n,ok:false}]})};
+// mode « J'y vais »
+function openGo(){const r=rem();if(!r.length){$('go').close();return}let h=r.find(x=>!skip.includes(x.id));if(!h){skip=[];h=r[0]}goId=h.id;$('g-top').textContent=r.length>1?`Encore ${r.length} aujourd’hui. Une seule compte, celle-ci :`:'La dernière de la journée :';$('g-name').textContent=h.name;$('g-why').textContent=[h.cue,h.why].filter(Boolean).join('. ');$('g-skip').hidden=r.length<2;$('g-done').textContent=goal(h)>1?`+1, tu es à ${cnt(h,today())} sur ${goal(h)}`:h.kind==='eviter'?'J’ai tenu':'C’est fait';if(!$('go').open)$('go').showModal()}
+$('c-go').onclick=()=>{if(!live().length)openHabit();else if(rem().length){skip=[];openGo()}else openBilan(today())};
+$('g-done').onclick=()=>{const h=hab(goId);setCnt(goId,cnt(h,today())+1,today());if($('party').open)$('go').close();else openGo()};
+$('g-skip').onclick=()=>{skip.push(goId);openGo()};
+$('g-two').onclick=()=>startF(2,goId);$('g-foc').onclick=()=>startF(25,goId);
+// chrono, basé sur l'heure de fin pour survivre à une mise en veille
+const LS='ascension-focus',put=v=>{try{v?localStorage.setItem(LS,JSON.stringify(v)):localStorage.removeItem(LS)}catch{}};
+try{const x=JSON.parse(localStorage.getItem(LS));if(x?.end&&x.min)F=x}catch{}
+function startF(min,hid){if(!ready)return;$('go').open&&$('go').close();F={min,hid:hid||'',start:Date.now(),end:Date.now()+min*6e4};put(F);sound(440,660);location.hash='focus';route();beat()}
+function endF(){const f=F;F=null;put();const m=Math.min(f.min,Math.floor((Date.now()-f.start)/6e4)),k=key(new Date(Math.min(Date.now(),f.end))),h=hab(f.hid);beat();if(m<1)return toast('Moins d’une minute, rien n’est compté');
+ patch(k,{foc:(D(k).foc||0)+m});sound(784,988,1175);const can=h&&k===today()&&!isDone(h,k);party('Session terminée',m+' min',can?`Est-ce que « ${h.name} » est faite ?`:'Chaque minute compte.',can?(goal(h)>1?'Compter +1':'Oui, c’est fait'):'',()=>setCnt(h.id,cnt(h,k)+1,k))}
+function beat(){if(F&&ready&&Date.now()>=F.end)return endF();$('f-set').hidden=!!F;$('f-run').hidden=!F;const m=+val('min'),l=F?Math.max(0,F.end-Date.now()):m*6e4,s=Math.ceil(l/1000);$('f-time').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');$('f-ring').setAttribute('stroke-dasharray',F?(100-l/(F.min*6e4)*100)+' 200':'0 200');$('f-ring').style.visibility=F?'visible':'hidden';if(F)$('f-name').textContent=hab(F.hid)?.name||'Travail libre'}
+setInterval(()=>F&&beat(),500);$('f-go').onclick=()=>startF(+val('min'),$('f-hab').value);$('f-stop').onclick=endF;$('f-min').onchange=beat;
+const setS=p=>{const ex='tone' in S.settings;S.settings={tone:'direct',sound:true,...S.settings,...p};const v=strip(S.settings);render();save('settings','main',r=>ex?r.update(p):r.set(v))};
+$('s-tone').onchange=()=>ready&&setS({tone:val('tone')});$('s-sound').onchange=e=>ready&&setS({sound:e.target.checked});
+document.addEventListener('change',e=>{const i=e.target.dataset.top;if(i==null||!ready)return;if(locked(sel)){render();return toast('Mode strict : cette journée est close')}const on=e.target.checked;gain(()=>patch(sel,{top:tops(sel).map((x,j)=>j==i?{...x,ok:on}:x)}),'Mission faite. ');if(on)sound(660,880)});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if('close' in d)b.closest('dialog').close();
+ else if(d.day){sel=d.day;render()}
+ else if(d.ck)toggle(d.ck);
+ else if(d.less)setCnt(d.less,cnt(hab(d.less),sel)-1);
+ else if(d.ed)openHabit(d.ed);
+ else if(d.pre){const[name,xp,moment,g=1,unit='',kind='faire']=PRE[d.pre],[nm,cat]=name.split('|');addHabit({name:nm,cat,xp,moment,goal:g,unit,kind})}
+ else if(d.tx)patch(sel,{top:tops(sel).filter((_,j)=>j!=d.tx)});
+ else if(d.bilan)openBilan(sel);
+ else if(d.kx){const c=S.contracts.find(x=>x.id===d.kx);save('contracts',c.id,x=>x.delete());toast('Contrat retiré',()=>save('contracts',c.id,x=>x.set(strip(c))))}
+ else if(d.got){const r=S.rewards.find(x=>x.id===d.got);save('rewards',d.got,x=>x.update({got:true}));confetti();party('Bien mérité',r.name,'Tu l’as gagné mètre après mètre. Profite.')}
+ else if(d.xr){const r=S.rewards.find(x=>x.id===d.xr);save('rewards',d.xr,x=>x.delete());toast('Récompense supprimée',()=>save('rewards',d.xr,x=>x.set(strip(r))))}});
+const V=NAV.map(x=>x[0]);
+function route(){const v=V.find(x=>'#'+x===location.hash)||'jour';for(const x of V)$('v-'+x).hidden=x!==v;$('coach').hidden=v!=='jour';const hd=document.querySelector('header');hd.hidden=v==='focus';hd.classList.toggle('small',v!=='jour');if(v!==route.v){route.v=v;scrollTo(0,0)}document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))}
+addEventListener('hashchange',route);route();
+const roll=()=>{if(today()!==now){if(sel===now)sel=today();now=today()}render()};
+setInterval(roll,60000);document.addEventListener('visibilitychange',()=>document.hidden||roll());
+const say=m=>{$('msg').textContent=m||'';$('msg').hidden=!m};
+
+async function connect(){
+ const slow=setTimeout(()=>say('Tes données mettent du temps à arriver. Vérifie ta connexion.'),10000);
+ const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]),id=await user?.id();
+ if(!db||!id){clearTimeout(slow);$('c-txt').textContent='Ton ascension t’attend.';return say('Connecte-toi à ton compte Claude pour retrouver et enregistrer tes habitudes.')}
+ col=l=>db.collection('data/users/'+id+'/lists/'+l);
+ const L=['habits','days','rewards','contracts','settings'],err=()=>{clearTimeout(slow);ready=false;say('Connexion à tes données perdue. Recharge la page.');render()};
+ const put={habits:a=>S.habits=a.sort((x,y)=>x.at-y.at),days:a=>S.days=Object.fromEntries(a.map(d=>[d.id,d])),rewards:a=>S.rewards=a,contracts:a=>S.contracts=a,settings:a=>S.settings=a[0]||{}};
+ for(const l of L)col(l).onSnapshot(s=>{put[l](s.docs.map(d=>({...d.data(),id:d.id})));if(!s.metadata.fromCache)ok[l]=1;if(!ready&&L.every(x=>ok[x])){ready=true;clearTimeout(slow);say('')}render();if(ready)beat()},err);
+}
+const hot=window.claude?.hot,TX=['rule-in','top-in','r-name','r-alt','k-win','k-lose','b-win','b-plan','b-next'];
+hot?.snapshot(()=>({sel,ed:editing,h:$('dh').open?formVal():null,r:$('dr').open,b:$('db').open?[bday,val('blk')]:null,c:$('dc').open?[$('k-hab').value,val('kn')]:null,x:TX.map(i=>$(i).value)}));
+const start=d=>{if(d?.sel&&d.sel<=today()&&d.sel>=add(today(),-6))sel=d.sel;render();beat();if(!d)return;if(d.h)openHabit(d.ed,d.h);if(d.r)$('dr').showModal();if(d.b){bday=d.b[0];if(d.b[1])$('blk-'+d.b[1]).checked=true;$('db').showModal()}
+ if(d.c){const w=setInterval(()=>{if(!ready)return;clearInterval(w);const x=[d.x?.[4],d.x?.[5]];$('addc').click();$('k-hab').value=d.c[0];$('kn-'+d.c[1]).checked=true;$('k-win').value=x[0]||'';$('k-lose').value=x[1]||''},200)}
+ d.x?.forEach((v,i)=>{if(TX[i])$(TX[i]).value=v})};
+hot?.ready?hot.ready(start):start(hot?.data);
+if(window.claude?.use)connect().catch(()=>say('Tes données sont illisibles sur cet appareil. Relance l’appli.'));
+else{$('c-txt').textContent='Ton ascension t’attend.';say('Ouvre cette page sur claude.ai pour enregistrer tes habitudes.')}
+}
+</script>
+</body>
+</html>
